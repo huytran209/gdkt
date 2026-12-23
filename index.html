@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="vi" data-spacing="normal" data-fontsize="base">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Cuối Học Kì I – GDKT&amp;PL 12 (KNTT 2026–2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-family: 'Inter', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
+    html[data-fontsize="sm"] { font-size: 14px; }
+    html[data-fontsize="base"] { font-size: 16px; }
+    html[data-fontsize="lg"] { font-size: 18px; }
+
+    /* Spacing presets */
+    html[data-spacing="compact"] .q-list { gap: 0.75rem; }
+    html[data-spacing="compact"] .q-card { padding: 0.9rem 1rem; }
+    html[data-spacing="compact"] .opt-list { gap: 0.375rem; }
+    html[data-spacing="compact"] .opt-btn { padding: 0.5rem 0.75rem; }
+
+    html[data-spacing="normal"] .q-list { gap: 1.25rem; }
+    html[data-spacing="normal"] .q-card { padding: 1.25rem 1.4rem; }
+    html[data-spacing="normal"] .opt-list { gap: 0.55rem; }
+    html[data-spacing="normal"] .opt-btn { padding: 0.7rem 0.95rem; }
+
+    html[data-spacing="relaxed"] .q-list { gap: 1.85rem; }
+    html[data-spacing="relaxed"] .q-card { padding: 1.65rem 1.8rem; }
+    html[data-spacing="relaxed"] .opt-list { gap: 0.85rem; }
+    html[data-spacing="relaxed"] .opt-btn { padding: 0.9rem 1.15rem; }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .blur-kw {
+      filter: blur(5px);
+      background: rgba(99, 102, 241, 0.14);
+      border-radius: 4px;
+      padding: 0 3px;
+      cursor: pointer;
+      transition: filter 0.18s ease, background 0.18s ease;
+    }
+    .blur-kw:hover, .blur-kw.revealed {
+      filter: none;
+      background: rgba(99, 102, 241, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+
+  <!-- Sticky Top Toolbar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+          KT
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white truncate">
+            Ôn tập CK1 · GDKT&amp;PL 12
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            Kết nối tri thức · 2026–2027 · 48 TN &amp; 8 Đ/S
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Toggle (Center) -->
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+        <button id="btnModePractice" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Ôn tập
+        </button>
+        <button id="btnModeExam" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Thi thử
+        </button>
+      </div>
+
+      <!-- Display Controls (Right) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Spacing -->
+        <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70 text-xs" title="Độ thoáng giao diện">
+          <button data-spacing-btn="compact" type="button" class="px-2 py-1 rounded-md font-medium transition-colors">Gọn</button>
+          <button data-spacing-btn="normal" type="button" class="px-2 py-1 rounded-md font-medium transition-colors">Chuẩn</button>
+          <button data-spacing-btn="relaxed" type="button" class="px-2 py-1 rounded-md font-medium transition-colors">Thoáng</button>
+        </div>
+
+        <!-- Font size -->
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70 text-xs" title="Cỡ chữ">
+          <button data-font-btn="sm" type="button" class="px-2 py-1 rounded-md font-semibold transition-colors">A-</button>
+          <button data-font-btn="base" type="button" class="px-2 py-1 rounded-md font-semibold transition-colors">A</button>
+          <button data-font-btn="lg" type="button" class="px-2 py-1 rounded-md font-semibold transition-colors">A+</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="btnTheme" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5" title="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden sm:inline">Tối</span>
+        </button>
+
+        <!-- Mobile Settings Toggle (for spacing on small screens) -->
+        <button id="btnOpenMap" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors flex items-center gap-1">
+          <span>📋</span>
+          <span class="hidden sm:inline">Bản đồ câu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="border-t border-slate-200/70 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60">
+      <nav class="max-w-6xl mx-auto px-3 sm:px-5 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5" aria-label="Các phần ôn tập">
+        <button data-tab="part1" type="button" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Phần I: Trắc nghiệm <span id="tabBadgeP1" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-700">48</span>
+        </button>
+        <button data-tab="part2" type="button" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Phần II: Đúng / Sai <span id="tabBadgeP2" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-700">8</span>
+        </button>
+        <button data-tab="part3" type="button" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Phần III: Tự luận
+        </button>
+        <button data-tab="knowledge" type="button" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Kiến thức cần nhớ
+        </button>
+        <button data-tab="tips" type="button" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          Mẹo &amp; Bảng đáp án
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Exam Mode Banner (visible only in Exam mode) -->
+  <div id="examBar" class="hidden bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/15 text-xs font-bold tracking-wide uppercase">
+          ⏱ Chế độ Thi thử
+        </span>
+        <div class="flex items-center bg-black/20 p-0.5 rounded-lg text-xs">
+          <button id="btnScopeStandard" type="button" class="px-2.5 py-1 rounded-md font-semibold transition-colors">
+            Đề chuẩn 3–4–3 (12 TN + 4 Đ/S)
+          </button>
+          <button id="btnScopeAll" type="button" class="px-2.5 py-1 rounded-md font-semibold transition-colors">
+            Toàn bộ (48 TN + 8 Đ/S)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-lg font-mono text-sm sm:text-base font-bold">
+          <span id="timerDisplay">45:00</span>
+        </div>
+        <button id="btnTimerToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors">
+          Tạm dừng
+        </button>
+        <button id="btnNewExam" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors">
+          Đề mới
+        </button>
+        <button id="btnSubmitExam" type="button" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 pb-20">
+    <!-- Exam Result Summary Card -->
+    <section id="examResultCard" class="hidden mb-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/40 shadow-lg p-5 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 mb-2">
+            KẾT QUẢ BÀI THI THỬ
+          </span>
+          <h2 id="examResultTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white"></h2>
+          <p id="examResultSub" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnReviewWrongExam" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm font-semibold hover:bg-rose-100 transition-colors">
+            Lọc câu sai
+          </button>
+          <button id="btnRetakeExam" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            Thi lại ngay
+          </button>
+        </div>
+      </div>
+      <div id="examResultStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"></div>
+    </section>
+
+    <!-- View: PART 1 (MCQ) -->
+    <section id="view-part1" class="view-section">
+      <!-- Stats & Controls Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-3.5 sm:p-4 mb-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">
+              Đã làm: <strong id="p1Done" class="text-blue-600 dark:text-blue-400">0/48</strong>
+            </span>
+            <span id="p1ScoreWrap" class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-semibold">
+                Đúng: <strong id="p1Correct">0</strong>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-semibold">
+                Sai: <strong id="p1Wrong">0</strong>
+              </span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button id="btnShuffleQ" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors">
+              🔀 Trộn câu
+            </button>
+            <button id="btnShuffleOpt" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors">
+              🎲 Trộn đáp án
+            </button>
+            <button id="btnFilterWrongP1" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors">
+              Ôn câu sai
+            </button>
+            <button id="btnResetP1" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters Row -->
+        <div id="p1FilterBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <select id="filterLessonP1" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">Tất cả bài học (Bài 1 – Bài 6)</option>
+            <option value="1">Bài 1. Tăng trưởng &amp; phát triển kinh tế</option>
+            <option value="2">Bài 2. Hội nhập kinh tế quốc tế</option>
+            <option value="3">Bài 3. Bảo hiểm</option>
+            <option value="4">Bài 4. An sinh xã hội</option>
+            <option value="5">Bài 5. Lập kế hoạch kinh doanh</option>
+            <option value="6">Bài 6. Trách nhiệm xã hội doanh nghiệp</option>
+          </select>
+          <select id="filterLevelP1" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">Tất cả mức độ</option>
+            <option value="Nhận biết">Nhận biết</option>
+            <option value="Thông hiểu">Thông hiểu</option>
+            <option value="Vận dụng">Vận dụng</option>
+          </select>
+          <select id="filterStatusP1" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="correct">Làm đúng</option>
+            <option value="wrong">Làm sai</option>
+            <option value="bookmarked">Đã đánh dấu ⭐</option>
+          </select>
+          <input id="searchP1" type="search" placeholder="Tìm từ khóa câu hỏi..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="p1ProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Deduplication Info Note -->
+      <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/60 text-xs text-blue-800 dark:text-blue-200 flex items-start gap-2">
+        <span class="shrink-0 mt-0.5">ℹ️</span>
+        <span>Đề cương gốc có 50 câu Phần I, trong đó <strong>Câu 10 trùng Câu 5</strong> và <strong>Câu 26 trùng Câu 21</strong>. Hệ thống giữ lại <strong>48 câu duy nhất</strong> và giữ nguyên số thứ tự câu gốc để bạn dễ đối chiếu với đề cương trường.</span>
+      </div>
+
+      <!-- MCQ List -->
+      <div id="mcqContainer" class="q-list flex flex-col"></div>
+    </section>
+
+    <!-- View: PART 2 (TRUE / FALSE) -->
+    <section id="view-part2" class="view-section hidden">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-3.5 sm:p-4 mb-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">
+              Đã chọn: <strong id="p2Done" class="text-blue-600 dark:text-blue-400">0/32 ý</strong>
+            </span>
+            <span id="p2ScoreWrap" class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-semibold">
+                Đúng: <strong id="p2Correct">0 ý</strong>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-semibold">
+                Điểm Đ/S: <strong id="p2Points">0.00</strong>
+              </span>
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">Thang GDPT 2018: 1ý=0.1 · 2ý=0.25 · 3ý=0.5 · 4ý=1.0đ</span>
+            <button id="btnResetP2" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              Làm lại
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="p2ProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="tfContainer" class="q-list flex flex-col"></div>
+    </section>
+
+    <!-- View: PART 3 (ESSAY - BÀI 4) -->
+    <section id="view-part3" class="view-section hidden space-y-6">
+      <!-- Theory Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 mb-1">
+              TRỌNG TÂM TỰ LUẬN (3 Ý – 3,0 ĐIỂM)
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              Bài 4. An sinh xã hội (Học thật kĩ)
+            </h2>
+          </div>
+          <button id="btnToggleMemorize" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition-colors">
+            👁️ Chế độ học thuộc: Ẩn từ khóa
+          </button>
+        </div>
+
+        <div id="essayTheoryContent" class="mt-5 space-y-5 text-sm sm:text-[15px] leading-relaxed">
+          <!-- 1 -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+            <h3 class="font-bold text-blue-700 dark:text-blue-400 text-base mb-2">1. An sinh xã hội và sự cần thiết của an sinh xã hội</h3>
+            <p class="mb-2"><strong>a) Khái niệm:</strong> An sinh xã hội là hệ thống các <span class="kw">chính sách, chương trình của Nhà nước và các lực lượng xã hội</span> nhằm <span class="kw">hạn chế, phòng ngừa và khắc phục rủi ro</span> cho các thành viên trong cộng đồng trong trường hợp bị mất hoặc giảm thu nhập hay khi gặp phải những rủi ro xã hội khác.</p>
+            <p class="mb-2 text-slate-600 dark:text-slate-300"><em>Nội dung:</em> được thực hiện thông qua các chính sách, chương trình có sự tham gia của Nhà nước và các lực lượng xã hội; hướng tới phòng ngừa rủi ro, khắc phục khó khăn và bảo đảm đời sống của người dân.</p>
+            <p class="font-semibold mt-3 mb-1">b) Sự cần thiết:</p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Rủi ro từ <span class="kw">ốm đau, tai nạn, mất việc, tuổi già, thiên tai, hoàn cảnh khó khăn</span> có thể làm giảm thu nhập hoặc ảnh hưởng cuộc sống.</li>
+              <li>Chính sách an sinh giúp phòng ngừa, hạn chế rủi ro, hỗ trợ khắc phục khó khăn, cải thiện đời sống và thực hiện <span class="kw">công bằng xã hội</span>.</li>
+              <li>Hệ thống an sinh góp phần <span class="kw">ổn định xã hội</span>, tạo điều kiện phát triển kinh tế và nâng cao chất lượng cuộc sống của nhân dân.</li>
+            </ul>
+          </div>
+
+          <!-- 2 -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+            <h3 class="font-bold text-blue-700 dark:text-blue-400 text-base mb-3">2. Bốn nhóm chính sách an sinh xã hội cơ bản</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-emerald-700 dark:text-emerald-400 mb-1.5">a) Hỗ trợ việc làm, thu nhập và giảm nghèo</h4>
+                <ul class="text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                  <li><strong>Mục tiêu:</strong> nâng cao cơ hội việc làm, tạo &amp; ổn định thu nhập; giúp người nghèo vươn lên thoát nghèo.</li>
+                  <li><strong>Đối tượng:</strong> người lao động khó khăn việc làm/thu nhập; hộ nghèo, cận nghèo, nhóm cần phát triển sinh kế.</li>
+                  <li><strong>Biện pháp:</strong> <span class="kw">tư vấn, giới thiệu việc làm; đào tạo nghề; vay vốn ưu đãi</span> phát triển sản xuất; giảm nghèo phù hợp thực tế.</li>
+                  <li><strong>Dấu hiệu:</strong> trọng tâm là <span class="kw">tự lao động và thu nhập lâu dài</span>, không chỉ cho không.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-1.5">b) Chính sách về bảo hiểm</h4>
+                <ul class="text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                  <li><strong>Mục tiêu:</strong> phòng ngừa, giảm thiểu rủi ro thu nhập, sức khỏe, việc làm, tuổi già; chia sẻ gánh nặng tài chính.</li>
+                  <li><strong>Đối tượng:</strong> người tham gia các chế độ bảo hiểm và chủ thể liên quan theo pháp luật.</li>
+                  <li><strong>Biện pháp:</strong> thực hiện <span class="kw">BHXH, BHYT, BHTN</span>; tổ chức thu – đóng và giải quyết quyền lợi.</li>
+                  <li><strong>Dấu hiệu:</strong> có <span class="kw">đóng – hưởng, chia sẻ rủi ro qua quỹ bảo hiểm</span>.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-1.5">c) Chính sách trợ giúp xã hội</h4>
+                <ul class="text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                  <li><strong>Mục tiêu:</strong> bảo vệ, hỗ trợ người có hoàn cảnh đặc biệt khó khăn hoặc gặp rủi ro, biến cố.</li>
+                  <li><strong>Thường xuyên:</strong> <span class="kw">trợ cấp, chăm sóc định kì</span> (người cao tuổi, người khuyết tật, trẻ em hoàn cảnh đặc biệt...).</li>
+                  <li><strong>Khẩn cấp:</strong> <span class="kw">lương thực, chỗ ở, đồ dùng thiết yếu</span> khi thiên tai, hỏa hoạn, dịch bệnh, biến cố nghiêm trọng.</li>
+                  <li><strong>Dấu hiệu:</strong> căn cứ vào <span class="kw">hoàn cảnh khó khăn/biến cố</span>, không lấy quá trình đóng BH làm điều kiện chung.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-1.5">d) Bảo đảm các dịch vụ xã hội cơ bản</h4>
+                <ul class="text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                  <li><strong>Mục tiêu:</strong> tạo điều kiện tiếp cận dịch vụ thiết yếu (nhất là người nghèo, yếu thế), giảm bất bình đẳng cơ hội.</li>
+                  <li><strong>Phạm vi:</strong> <span class="kw">y tế, giáo dục, nhà ở, nước sạch, vệ sinh và thông tin</span>.</li>
+                  <li><strong>Biện pháp:</strong> cơ sở hạ tầng, hỗ trợ chi phí hoặc chính sách ưu tiên theo đối tượng.</li>
+                  <li><strong>Dấu hiệu:</strong> trọng tâm là <span class="kw">khả năng tiếp cận và thụ hưởng dịch vụ</span>, không chỉ hỗ trợ tiền mặt.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-3.5 p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-900/60 text-xs sm:text-sm">
+              <strong>đ) Mối quan hệ giữa 4 nhóm chính sách:</strong> Có mục tiêu liên hệ và bổ sung cho nhau (tạo sinh kế → bảo hiểm phòng ngừa → trợ giúp khi khó khăn → dịch vụ cơ bản bảo đảm mức sống tối thiểu). Một người/hộ gia đình có thể <strong>đồng thời hưởng nhiều nhóm chính sách</strong> nếu thỏa điều kiện riêng.
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+              <h3 class="font-bold text-blue-700 dark:text-blue-400 text-base mb-2">3. Vai trò của an sinh xã hội</h3>
+              <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">a) Đối với đối tượng được hưởng:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300 mb-2.5">
+                <li>Được hỗ trợ <span class="kw">giải quyết việc làm, tăng thu nhập</span>, cải thiện điều kiện sống, giảm tác động rủi ro.</li>
+                <li>Có thêm điều kiện <span class="kw">tiếp cận dịch vụ xã hội cơ bản</span>, ổn định và nâng cao chất lượng cuộc sống.</li>
+              </ul>
+              <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">b) Đối với phát triển kinh tế – xã hội:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Góp phần <span class="kw">xóa đói, giảm nghèo, giảm bất bình đẳng</span>, bảo đảm công bằng xã hội.</li>
+                <li>Thúc đẩy <span class="kw">tăng trưởng kinh tế nhanh và ổn định</span>, phát triển nguồn nhân lực, giữ vững ổn định chính trị – xã hội.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+              <h3 class="font-bold text-blue-700 dark:text-blue-400 text-base mb-2">4. Trách nhiệm của công dân</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li>Chủ động tìm hiểu, thực hiện đúng nghĩa vụ <span class="kw">tham gia bảo hiểm bắt buộc</span> và các hình thức phù hợp.</li>
+                <li>Học tập, lao động, rèn luyện kĩ năng để <span class="kw">tự tạo thu nhập</span>; sử dụng nguồn hỗ trợ đúng mục đích.</li>
+                <li><span class="kw">Kê khai trung thực</span> khi thụ hưởng chính sách; không làm giả hồ sơ, trục lợi hoặc chiếm dụng khoản trợ giúp.</li>
+                <li>Quan tâm, chia sẻ, hỗ trợ người khó khăn; đồng tình việc làm đúng và <span class="kw">phê phán hành vi lợi dụng chính sách</span>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Essay Cases -->
+      <div class="space-y-5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>✍️</span> Luyện tập 2 tình huống tự luận mẫu (Chuẩn cấu trúc 3 ý – 3,0 điểm)
+        </h2>
+
+        <!-- Case 1 -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base sm:text-lg text-indigo-700 dark:text-indigo-400">
+              Tình huống mẫu 1: Gia đình gặp biến cố thiên tai và việc làm
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">3,0 điểm</span>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border-l-4 border-blue-500 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+            <strong>Đề bài:</strong> Sau trận bão lũ cuối năm, gia đình ông M (hộ cận nghèo ở vùng núi) bị tốc mái nhà và hư hại toàn bộ hoa màu. Chính quyền địa phương đã kịp thời cấp gạo, nước sạch và hỗ trợ kinh phí sửa chữa nhà ở cho gia đình ông. Sau khi ổn định cuộc sống, con trai ông M được Trung tâm Dịch vụ việc làm tư vấn học nghề sửa chữa điện dân dụng miễn phí và được Ngân hàng Chính sách xã hội cho vay vốn ưu đãi để mở tiệm nhỏ. Ngoài ra, cả gia đình ông M được hỗ trợ mức đóng để tham gia bảo hiểm y tế hộ gia đình.
+          </div>
+          <div class="space-y-1.5 text-sm">
+            <p class="font-semibold">Câu hỏi:</p>
+            <p>1. <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Nhận biết – 1,0đ</span> Những chính sách an sinh xã hội nào đã được thực hiện đối với gia đình ông M trong tình huống trên?</p>
+            <p>2. <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Thông hiểu – 1,0đ</span> Phân tích vai trò của các chính sách đó đối với gia đình ông M và đối với sự phát triển kinh tế – xã hội của địa phương.</p>
+            <p>3. <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Vận dụng – 1,0đ</span> Là học sinh lớp 12, em và gia đình ông M cần thực hiện trách nhiệm công dân như thế nào đối với chính sách an sinh xã hội?</p>
+          </div>
+          <div>
+            <label for="essayDraft1" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Tự nháp câu trả lời của bạn (tự động lưu):</label>
+            <textarea id="essayDraft1" rows="4" placeholder="Nhập dàn ý 3 ý của bạn tại đây trước khi đối chiếu đáp án mẫu..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div>
+            <button data-toggle-essay="case1" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors">
+              Xem hướng dẫn trả lời mẫu (ăn trọn 3,0đ)
+            </button>
+            <div id="essayAns-case1" class="hidden mt-3.5 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 text-sm space-y-3 leading-relaxed">
+              <div>
+                <p class="font-bold text-emerald-800 dark:text-emerald-300">1. Nhận diện các chính sách an sinh xã hội (1,0 điểm) — đủ cả 4 nhóm:</p>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><strong>Chính sách trợ giúp xã hội (khẩn cấp):</strong> Cấp gạo, hỗ trợ khẩn cấp khắc phục hậu quả sau bão lũ.</li>
+                  <li><strong>Chính sách bảo đảm dịch vụ xã hội cơ bản:</strong> Hỗ trợ nước sạch và kinh phí sửa chữa nhà ở an toàn.</li>
+                  <li><strong>Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo:</strong> Tư vấn học nghề miễn phí và cho vay vốn ưu đãi mở tiệm tạo sinh kế cho con trai ông M.</li>
+                  <li><strong>Chính sách về bảo hiểm:</strong> Hỗ trợ mức đóng để gia đình tham gia bảo hiểm y tế.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-emerald-800 dark:text-emerald-300">2. Phân tích vai trò của các chính sách (1,0 điểm):</p>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><strong>Đối với gia đình ông M:</strong> Giúp vượt qua khó khăn cấp bách sau thiên tai, sớm ổn định chỗ ở và đời sống; tạo cơ hội học nghề, có việc làm và thu nhập bền vững để vươn lên thoát nghèo; giảm gánh nặng chi phí nếu không may ốm đau nhờ BHYT.</li>
+                  <li><strong>Đối với kinh tế – xã hội địa phương:</strong> Góp phần xóa đói giảm nghèo, thu hẹp chênh lệch đời sống, bảo đảm công bằng xã hội; phục hồi sức lao động và nguồn nhân lực, giữ vững ổn định chính trị – xã hội và thúc đẩy phát triển bền vững.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-emerald-800 dark:text-emerald-300">3. Trách nhiệm của công dân (1,0 điểm):</p>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><strong>Đối với gia đình ông M:</strong> Kê khai trung thực hoàn cảnh khi nhận hỗ trợ; sử dụng nguồn vốn vay ưu đãi đúng mục đích sản xuất kinh doanh; chủ động rèn luyện tay nghề để tự tạo thu nhập và tham gia đầy đủ BHYT, BHXH phù hợp.</li>
+                  <li><strong>Đối với bản thân học sinh lớp 12:</strong> Tích cực học tập, định hướng nghề nghiệp để tự lập về sau; chủ động tìm hiểu và chấp hành quy định tham gia BHYT học sinh; tuyên truyền, chia sẻ với người gặp khó khăn và phê phán các hành vi gian lận, trục lợi chính sách an sinh xã hội.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base sm:text-lg text-indigo-700 dark:text-indigo-400">
+              Tình huống mẫu 2: Phê phán hành vi trục lợi chính sách an sinh xã hội
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">3,0 điểm</span>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border-l-4 border-blue-500 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+            <strong>Đề bài:</strong> Khi xã tổ chức rà soát hộ nghèo, hộ cận nghèo cuối năm 2026 theo chuẩn nghèo đa chiều, gia đình anh H thực tế có thu nhập khá ổn định từ kinh doanh nhưng anh H vẫn cố tình kê khai thiếu tài sản và nhờ người quen xác nhận để được đưa vào danh sách hộ cận nghèo nhằm hưởng hỗ trợ tiền điện và miễn giảm học phí cho con. Thấy vậy, chị K (hàng xóm) khuyên anh H dừng lại vì việc làm đó vừa vi phạm quy định vừa làm mất cơ hội của những gia đình thực sự khó khăn.
+          </div>
+          <div class="space-y-1.5 text-sm">
+            <p class="font-semibold">Câu hỏi:</p>
+            <p>1. <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Nhận biết – 1,0đ</span> Các khoản hỗ trợ mà anh H muốn trục lợi thuộc nhóm chính sách an sinh xã hội nào?</p>
+            <p>2. <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Thông hiểu – 1,0đ</span> Nhận xét hành vi của anh H và lời khuyên của chị K dựa trên trách nhiệm của công dân về an sinh xã hội.</p>
+            <p>3. <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Vận dụng – 1,0đ</span> Nếu là thành viên trong gia đình anh H, em sẽ khuyên anh H như thế nào để anh thay đổi nhận thức và hành động?</p>
+          </div>
+          <div>
+            <label for="essayDraft2" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Tự nháp câu trả lời của bạn (tự động lưu):</label>
+            <textarea id="essayDraft2" rows="4" placeholder="Nhập dàn ý 3 ý của bạn tại đây trước khi đối chiếu đáp án mẫu..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div>
+            <button data-toggle-essay="case2" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors">
+              Xem hướng dẫn trả lời mẫu (ăn trọn 3,0đ)
+            </button>
+            <div id="essayAns-case2" class="hidden mt-3.5 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 text-sm space-y-3 leading-relaxed">
+              <div>
+                <p class="font-bold text-emerald-800 dark:text-emerald-300">1. Nhận diện nhóm chính sách (1,0 điểm):</p>
+                <p class="mt-1">Miễn giảm học phí và hỗ trợ chi phí sinh hoạt thiết yếu cho hộ nghèo/cận nghèo chủ yếu thuộc <strong>chính sách bảo đảm các dịch vụ xã hội cơ bản (giáo dục)</strong> và <strong>chính sách hỗ trợ giảm nghèo</strong>.</p>
+              </div>
+              <div>
+                <p class="font-bold text-emerald-800 dark:text-emerald-300">2. Nhận xét hành vi (1,0 điểm):</p>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><strong>Hành vi của anh H là sai trái:</strong> Vi phạm trách nhiệm công dân về kê khai trung thực khi thụ hưởng chính sách; đây là hành vi gian lận hồ sơ để trục lợi, làm thất thoát ngân sách nhà nước và gây bất công bằng xã hội.</li>
+                  <li><strong>Lời khuyên của chị K là đúng đắn, đáng biểu dương:</strong> Thể hiện ý thức bảo vệ tính công bằng của chính sách an sinh, biết đồng tình với việc làm đúng và thẳng thắn phê phán hành vi lợi dụng chính sách.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-emerald-800 dark:text-emerald-300">3. Cách ứng xử, thuyết phục (1,0 điểm):</p>
+                <p class="mt-1">Khuyên anh H kê khai đúng thực tế thu nhập và tài sản của gia đình; giải thích rõ nếu bị phát hiện sẽ bị thu hồi khoản hỗ trợ, xử phạt theo pháp luật và mất uy tín với cộng đồng; đồng thời động viên anh nhường nguồn lực hỗ trợ cho những hộ thực sự khó khăn và tự phát triển kinh tế hợp pháp.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: KIẾN THỨC CẦN NHỚ -->
+    <section id="view-knowledge" class="view-section hidden space-y-5">
+      <!-- Exam Structure -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-3">📊 Cấu trúc đề thi Cuối học kì I (3 – 4 – 3)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <th class="p-3 rounded-tl-xl font-bold">Phần</th>
+                <th class="p-3 font-bold">Hình thức câu hỏi</th>
+                <th class="p-3 font-bold">Số lượng trong đề thi</th>
+                <th class="p-3 rounded-tr-xl font-bold">Thang điểm</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="p-3 font-bold text-blue-600 dark:text-blue-400">Phần I</td>
+                <td class="p-3">Trắc nghiệm 4 lựa chọn, 1 phương án đúng</td>
+                <td class="p-3">12 câu × 0,25 điểm</td>
+                <td class="p-3 font-bold">3,0 điểm</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-indigo-600 dark:text-indigo-400">Phần II</td>
+                <td class="p-3">Trắc nghiệm Đúng/Sai (mỗi câu 4 ý a–d)</td>
+                <td class="p-3">4 câu (16 ý)</td>
+                <td class="p-3 font-bold">4,0 điểm</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-rose-600 dark:text-rose-400">Phần III</td>
+                <td class="p-3">Tự luận gắn với tình huống (Trọng tâm Bài 4)</td>
+                <td class="p-3">3 ý</td>
+                <td class="p-3 font-bold">3,0 điểm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6 Lesson Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-bold text-base text-blue-700 dark:text-blue-400 mb-2.5">Bài 1. Tăng trưởng &amp; phát triển kinh tế</h3>
+          <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>GDP (Tổng sản phẩm quốc nội):</strong> giá trị sản phẩm cuối cùng tạo ra trên <em>phạm vi lãnh thổ</em> trong 1 năm. <code>GDP/người = GDP ÷ Dân số trung bình</code>.</li>
+            <li><strong>GNI (Tổng thu nhập quốc dân):</strong> <code>GDP + Thu nhập ròng từ nước ngoài</code> — tính theo <em>công dân/quyền sở hữu</em> (kể cả lao động Việt Nam ở nước ngoài).</li>
+            <li><strong>HDI (Chỉ số phát triển con người):</strong> tổng hợp 3 chiều: <em>sức khỏe (tuổi thọ) + giáo dục (số năm đi học) + thu nhập (GNI/người)</em>.</li>
+            <li><strong>Hệ số Gini (0 → 1):</strong> đo <em>mức độ bất bình đẳng phân phối thu nhập</em> (càng gần 1 càng bất bình đẳng).</li>
+            <li><strong>Phát triển bền vững:</strong> hài hòa 3 trụ cột <em>Kinh tế – Xã hội – Môi trường</em>; không đánh đổi môi trường lấy tăng trưởng.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-bold text-base text-indigo-700 dark:text-indigo-400 mb-2.5">Bài 2. Hội nhập kinh tế quốc tế</h3>
+          <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>Phạm vi (Cấp độ):</strong> Song phương (2 nước) · Khu vực (ASEAN, RCEP) · Toàn cầu (WTO).</li>
+            <li><strong>5 Mức độ liên kết (thấp → cao):</strong>
+              <ol class="list-decimal pl-5 mt-1 space-y-0.5 text-xs sm:text-sm">
+                <li><strong>Thỏa thuận ưu đãi (PTA):</strong> giảm thuế một số mặt hàng.</li>
+                <li><strong>Khu vực mậu dịch tự do (FTA):</strong> bỏ rào cản nội khối, thuế ngoài riêng.</li>
+                <li><strong>Liên minh thuế quan:</strong> FTA + biểu thuế quan chung với bên ngoài.</li>
+                <li><strong>Thị trường chung:</strong> + tự do di chuyển vốn, lao động.</li>
+                <li><strong>Liên minh kinh tế – tiền tệ:</strong> + chính sách kinh tế/tiền tệ chung.</li>
+              </ol>
+            </li>
+            <li><strong>Hoạt động đối ngoại:</strong> Thương mại quốc tế (xuất/nhập khẩu hàng hóa) · Đầu tư quốc tế (FDI) · Dịch vụ thu ngoại tệ (du lịch quốc tế...).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-bold text-base text-teal-700 dark:text-teal-400 mb-2.5">Bài 3. Bảo hiểm</h3>
+          <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>Bản chất:</strong> <em>chuyển giao và chia sẻ rủi ro</em> ("lấy số đông bù số ít"), không xóa bỏ hoàn toàn rủi ro.</li>
+            <li><strong>BHXH (Nhà nước):</strong> thay thế hoặc bù đắp một phần thu nhập (ốm đau, thai sản, tai nạn lao động, hưu trí...). Gồm <em>bắt buộc</em> (theo luật định) và <em>tự nguyện</em> (linh hoạt mức đóng &amp; phương thức đóng).</li>
+            <li><strong>BHYT (Nhà nước):</strong> không vì mục đích lợi nhuận, trực tiếp <em>chia sẻ chi phí khám chữa bệnh</em>.</li>
+            <li><strong>BHTN:</strong> trợ cấp khi mất việc làm, tư vấn &amp; hỗ trợ học nghề.</li>
+            <li><strong>Bảo hiểm thương mại:</strong> tự nguyện theo hợp đồng (tài sản, con người, trách nhiệm dân sự), mục đích kinh doanh.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-bold text-base text-amber-700 dark:text-amber-400 mb-2.5">Bài 5. Lập kế hoạch kinh doanh</h3>
+          <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>Vai trò:</strong> giúp chủ thể <em>chủ động định hướng, phân bổ nguồn lực và tổ chức kinh doanh</em> (không đảm bảo chắc chắn có lãi hay xóa biến động thị trường).</li>
+            <li><strong>Ý tưởng kinh doanh:</strong> mô tả sản phẩm, nét mới, nhu cầu thị trường và cách tạo giá trị.</li>
+            <li><strong>Mục tiêu kinh doanh:</strong> cụ thể, đo lường được, có thời hạn (VD: 300 đơn/tháng sau 6 tháng).</li>
+            <li><strong>Phân tích điều kiện thực hiện:</strong> khách hàng, đối thủ, nguồn vốn, nhân sự, khả năng cung ứng (SWOT).</li>
+            <li><strong>Chiến lược kinh doanh:</strong> chuỗi biện pháp và cách thức chủ yếu nhằm chinh phục thị trường, đạt mục tiêu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bài 4 Table -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+        <h3 class="font-bold text-base text-rose-700 dark:text-rose-400 mb-3">Bài 4. Bảng phân biệt nhanh 4 nhóm chính sách An sinh xã hội</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800">
+                <th class="p-2.5 rounded-tl-xl font-bold">Nhóm chính sách</th>
+                <th class="p-2.5 font-bold">Mục tiêu trọng tâm</th>
+                <th class="p-2.5 font-bold">Biện pháp / Ví dụ điển hình</th>
+                <th class="p-2.5 rounded-tr-xl font-bold">Dấu hiệu nhận diện nhanh</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="p-2.5 font-semibold">1. Hỗ trợ việc làm, thu nhập &amp; giảm nghèo</td>
+                <td class="p-2.5">Tạo việc làm, ổn định thu nhập, giúp hộ nghèo tự vươn lên</td>
+                <td class="p-2.5">Đào tạo nghề, tư vấn việc làm, cho vay vốn ưu đãi phát triển sinh kế</td>
+                <td class="p-2.5">Hướng tới <strong>tự lao động, thu nhập lâu dài</strong> (không phải cho không)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">2. Chính sách về bảo hiểm</td>
+                <td class="p-2.5">Phòng ngừa, giảm thiểu rủi ro khi giảm/mất thu nhập hoặc ốm đau</td>
+                <td class="p-2.5">Thực hiện BHXH (bắt buộc/tự nguyện), BHYT, BHTN</td>
+                <td class="p-2.5">Có <strong>đóng – hưởng</strong>, chia sẻ rủi ro qua quỹ bảo hiểm</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">3. Trợ giúp xã hội</td>
+                <td class="p-2.5">Hỗ trợ người hoàn cảnh đặc biệt khó khăn hoặc gặp biến cố</td>
+                <td class="p-2.5"><em>Thường xuyên:</em> trợ cấp người khuyết tật, cao tuổi đủ đk. <em>Khẩn cấp:</em> cứu trợ gạo, chỗ ở sau bão lũ</td>
+                <td class="p-2.5">Căn cứ vào <strong>hoàn cảnh khó khăn/biến cố</strong>, không cần đóng BH</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">4. Bảo đảm dịch vụ xã hội cơ bản</td>
+                <td class="p-2.5">Giúp người dân (nhất là nhóm yếu thế) tiếp cận dịch vụ thiết yếu</td>
+                <td class="p-2.5">Hỗ trợ giáo dục, y tế, nhà ở, nước sạch, vệ sinh, thông tin</td>
+                <td class="p-2.5">Trọng tâm là <strong>khả năng tiếp cận dịch vụ</strong>, không chỉ tiền mặt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          💡 <strong>Lưu ý Luật BHXH 2024 (Điều 21, hiệu lực 01/7/2025):</strong> Trợ cấp hưu trí xã hội do ngân sách nhà nước chi trả (không đòi hỏi đóng BHXH) cho công dân Việt Nam từ <strong>đủ 75 tuổi</strong> không hưởng lương hưu/trợ cấp BHXH (và ngoại lệ từ <strong>đủ 70 đến dưới 75 tuổi</strong> thuộc hộ nghèo, hộ cận nghèo).
+        </p>
+      </div>
+
+      <!-- Bài 6 -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+        <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 mb-3">Bài 6. Trách nhiệm xã hội của doanh nghiệp (Bắt buộc + Tự nguyện)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <div class="font-bold text-blue-600 dark:text-blue-400 mb-1">1. Kinh tế (Bắt buộc)</div>
+            <p class="text-slate-600 dark:text-slate-300">Sản xuất kinh doanh hiệu quả, tạo lợi nhuận, sản phẩm chất lượng, bảo đảm việc làm và thu nhập cho người lao động.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <div class="font-bold text-rose-600 dark:text-rose-400 mb-1">2. Pháp lí (Bắt buộc)</div>
+            <p class="text-slate-600 dark:text-slate-300">Tuân thủ pháp luật: kê khai &amp; nộp thuế đúng hạn, bảo hộ lao động, xử lí môi trường, bảo vệ người tiêu dùng.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">3. Đạo đức (Tự nguyện)</div>
+            <p class="text-slate-600 dark:text-slate-300">Trung thực, công bằng, tránh gây hại vượt trên mức luật bắt buộc (từ chối quảng cáo gây hiểu lầm, tự sửa nhãn, loại bỏ chất nghi hại).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">4. Nhân văn (Tự nguyện)</div>
+            <p class="text-slate-600 dark:text-slate-300">Đóng góp tự nguyện cho cộng đồng: trao học bổng, cứu trợ thiên tai, xây sửa trường học. <em>Không được dùng để bù trừ vi phạm pháp lí!</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: MẸO LÀM BÀI & BẢNG ĐÁP ÁN -->
+    <section id="view-tips" class="view-section hidden space-y-6">
+      <!-- Tips -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-extrabold text-blue-700 dark:text-blue-400 mb-3">🎯 1. Mẹo chốt nhanh từ khóa Phần I</h3>
+          <ul class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>Bài 1:</strong> "lãnh thổ" → <strong>GDP</strong>; "công dân / ở nước ngoài" → <strong>GNI</strong>; "sức khỏe + giáo dục + thu nhập" → <strong>HDI</strong>; "bất bình đẳng thu nhập" → <strong>Gini</strong>.</li>
+            <li><strong>Bài 2:</strong> Bậc thang: <strong>PTA → FTA → Liên minh thuế quan → Thị trường chung → Liên minh kinh tế</strong>. Tách rõ: Phạm vi ≠ Mức độ ≠ Hoạt động.</li>
+            <li><strong>Bài 3:</strong> BHXH ("thay thế/bù đắp thu nhập, nghỉ hưu"); BHYT ("chi phí khám chữa bệnh"); BHTN ("mất việc, học nghề"); BH thương mại ("hợp đồng, tài sản, lợi nhuận").</li>
+            <li><strong>Bài 5:</strong> Nét mới/giá trị → <strong>Ý tưởng</strong>; Con số + thời hạn → <strong>Mục tiêu</strong>; Vốn, khách hàng, đối thủ → <strong>Điều kiện</strong>; Chuỗi biện pháp → <strong>Chiến lược</strong>.</li>
+            <li><strong>Bài 6:</strong> Lợi nhuận/việc làm → <strong>Kinh tế</strong>; Thuế/môi trường/bảo hộ → <strong>Pháp lí</strong>; Tự giác tránh hại → <strong>Đạo đức</strong>; Học bổng/cứu trợ → <strong>Nhân văn</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-extrabold text-amber-600 dark:text-amber-400 mb-3">⚠️ 2. Cách tránh "bẫy" Phần II (Đúng / Sai)</h3>
+          <ul class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>Từ ngữ tuyệt đối hóa:</strong> <em>"mọi phương diện", "chắc chắn", "hoàn toàn đồng nhất", "không có bất kỳ ngoại lệ nào", "dừng toàn bộ", "xóa bỏ hoàn toàn", "chỉ đo..."</em> → thường là <strong>bẫy SAI</strong>.</li>
+            <li><strong>Nguyên tắc không bù trừ:</strong> Tăng GDP/GRDP lớn hay làm từ thiện nhiều KHÔNG thể thay thế cho vi phạm môi trường hoặc thiếu bảo hộ lao động → <strong>SAI</strong>.</li>
+            <li><strong>Kiểm tra phép tính nhanh:</strong> Luôn nháp số cụ thể (4/5 = 80% vs 82,6%; 60% × 50% = 30%; 3 tỉ ÷ 1 tỉ/năm = 3 năm).</li>
+            <li><strong>Điểm mới Luật BHXH 2024:</strong> Trợ cấp hưu trí xã hội: đủ 75 tuổi (chung) và <strong>70 – dưới 75 tuổi</strong> (ngoại lệ hộ nghèo, cận nghèo).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+          <h3 class="font-extrabold text-emerald-700 dark:text-emerald-400 mb-3">✍️ 3. Công thức viết Phần III ăn trọn 3,0đ</h3>
+          <ul class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>Đọc ngược từ câu hỏi:</strong> Đọc 3 câu hỏi trước rồi mới đọc tình huống, gạch chân chi tiết khớp với từng nhóm chính sách Bài 4 để không sót ý.</li>
+            <li><strong>Trình bày tách bạch Ý 1 – Ý 2 – Ý 3</strong> bằng gạch đầu dòng rõ ràng:
+              <ul class="list-disc pl-4 mt-1 space-y-1">
+                <li><strong>Ý 1:</strong> Gọi đúng tên nhóm chính sách + dẫn chứng trực tiếp từ đề.</li>
+                <li><strong>Ý 2:</strong> Luôn tách đủ 2 vế (<em>với đối tượng thụ hưởng</em> &amp; <em>với kinh tế – xã hội</em>).</li>
+                <li><strong>Ý 3:</strong> Nêu hành động cụ thể, thiết thực cho bản thân học sinh và nhân vật.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quick Answer Key Tables -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">📋 Bảng đáp án tổng hợp toàn đề</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Nhấn vào số câu bất kì để nhảy thẳng tới câu hỏi và xem giải thích chi tiết.</p>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-sm text-blue-700 dark:text-blue-400 mb-2.5">1. Phần I – Trắc nghiệm 4 lựa chọn (48 câu duy nhất)</h3>
+        <div id="answerKeyP1" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-2 mb-6"></div>
+
+        <h3 class="font-bold text-sm text-indigo-700 dark:text-indigo-400 mb-2.5">2. Phần II – Trắc nghiệm Đúng / Sai (8 câu – 32 ý)</h3>
+        <div id="answerKeyP2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Question Map Drawer -->
+  <div id="mapOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs">
+    <div class="fixed right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-base">📋 Bản đồ câu hỏi</h3>
+        <button id="btnCloseMap" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 space-y-5">
+        <!-- Mobile Spacing Selector inside drawer too -->
+        <div class="md:hidden pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Độ thoáng giao diện</div>
+          <div class="grid grid-cols-3 gap-1.5 text-xs">
+            <button data-spacing-btn="compact" type="button" class="py-1.5 rounded-lg border font-medium">Gọn</button>
+            <button data-spacing-btn="normal" type="button" class="py-1.5 rounded-lg border font-medium">Chuẩn</button>
+            <button data-spacing-btn="relaxed" type="button" class="py-1.5 rounded-lg border font-medium">Thoáng</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-500 inline-block"></span> Đã chọn (Thi)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded ring-2 ring-amber-400 inline-block"></span> Đánh dấu</span>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">Phần I – Trắc nghiệm</div>
+          <div id="mapGridP1" class="grid grid-cols-6 gap-1.5"></div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">Phần II – Đúng / Sai</div>
+          <div id="mapGridP2" class="grid grid-cols-4 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <h3 id="modalTitle" class="font-bold text-lg text-slate-900 dark:text-white"></h3>
+      <p id="modalBody" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="modalCancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Hủy</button>
+        <button id="modalConfirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg transition-all"></div>
+
+  <script>
+    const RAW_DATA = {"mcqs": [{"id": 1, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Nhận biết", "note": "", "passage": "", "question": "Trong đánh giá tiến bộ xã hội, hệ số Gini chủ yếu được sử dụng để phản ánh khía cạnh nào của phân phối thu nhập giữa các nhóm dân cư?", "options": [{"key": "A", "text": "Quy mô tổng sản phẩm quốc nội"}, {"key": "B", "text": "Mức tăng giá tiêu dùng"}, {"key": "C", "text": "Mức độ bất bình đẳng thu nhập"}, {"key": "D", "text": "Tốc độ tăng dân số tự nhiên"}], "answer": "C", "explanation": "Theo SGK GDKT&PL 12 (Kết nối tri thức), hệ số Gini (có giá trị từ 0 đến 1) là chỉ tiêu đánh giá tiến bộ xã hội, phản ánh mức độ bất bình đẳng trong phân phối thu nhập giữa các tầng lớp dân cư (Gini càng gần 1 thì bất bình đẳng càng cao). Loại trừ: A là GDP; B là chỉ số giá tiêu dùng (CPI)/lạm phát; D là chỉ tiêu dân số học."}, {"id": 2, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Thông hiểu", "note": "", "passage": "", "question": "Một địa phương chuyển từ bán nông sản thô sang chế biến sâu, logistics và du lịch, đồng thời đào tạo lại lao động. Dữ kiện phản ánh rõ nhất điều gì?", "options": [{"key": "A", "text": "Chuyển dịch cơ cấu gắn nâng chất lượng nguồn lực"}, {"key": "B", "text": "Nông nghiệp chắc chắn giảm sản lượng"}, {"key": "C", "text": "Tăng trưởng không liên quan cơ cấu kinh tế"}, {"key": "D", "text": "Chỉ thay đổi giá bán của nông sản"}], "answer": "A", "explanation": "Việc chuyển từ nông sản thô (nông nghiệp) sang chế biến sâu (công nghiệp), logistics và du lịch (dịch vụ) là biểu hiện của chuyển dịch cơ cấu ngành kinh tế theo hướng hiện đại; đi kèm với đào tạo lại lao động thể hiện sự nâng cao chất lượng nguồn nhân lực. Loại trừ: B sai vì chuyển dịch tỉ trọng không đồng nghĩa sản lượng nông nghiệp tuyệt đối chắc chắn giảm; C sai vì cơ cấu kinh tế hợp lí là động lực thúc đẩy tăng trưởng; D quá phiến diện."}, {"id": 3, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Nhận biết", "note": "", "passage": "", "question": "Khi cần xác định mức sản lượng quốc nội bình quân cho một người trong một năm, phép tính phù hợp nhất là lấy chỉ tiêu nào chia cho dân số trung bình?", "options": [{"key": "A", "text": "GDP chia dân số trung bình"}, {"key": "B", "text": "GDP chia số người làm việc"}, {"key": "C", "text": "GNI chia lực lượng lao động"}, {"key": "D", "text": "GNI chia số doanh nghiệp"}], "answer": "A", "explanation": "Công thức tính Tổng sản phẩm quốc nội bình quân đầu người: GDP/người = GDP ÷ Dân số trung bình trong năm. Loại trừ: B, C chia cho số người làm việc/lực lượng lao động (phản ánh năng suất lao động, không phải bình quân đầu người); D dùng GNI chia số doanh nghiệp là sai công thức."}, {"id": 4, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Nhận biết", "note": "", "passage": "", "question": "Chỉ tiêu nào sau đây phản ánh quy mô sản phẩm cuối cùng được sản xuất trên lãnh thổ một quốc gia trong một năm?", "options": [{"key": "A", "text": "Tổng thu nhập quốc dân (GNI)."}, {"key": "B", "text": "Chỉ số phát triển con người (HDI)."}, {"key": "C", "text": "Tổng sản phẩm quốc nội (GDP)."}, {"key": "D", "text": "Hệ số bất bình đẳng (Gini)."}], "answer": "C", "explanation": "GDP (Tổng sản phẩm quốc nội) đo lường giá trị bằng tiền của toàn bộ hàng hóa và dịch vụ cuối cùng được tạo ra trên phạm vi lãnh thổ một quốc gia trong một thời kì nhất định (thường là 1 năm), không phân biệt công dân trong nước hay người nước ngoài. Loại trừ: A (GNI) tính theo quyền sở hữu/công dân; B (HDI) đo phát triển con người; D (Gini) đo bất bình đẳng thu nhập."}, {"id": 5, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Thông hiểu", "note": "(Câu 10 trong đề gốc trùng hoàn toàn câu này, đã lược bỏ)", "passage": "", "question": "Khi chuyển dịch cơ cấu hợp lí giúp khai thác tốt tiềm năng các ngành, vùng và tạo thêm việc làm, điều đó thể hiện chủ yếu vai trò nào?", "options": [{"key": "A", "text": "Vai trò của tăng dân số."}, {"key": "B", "text": "Vai trò của phát triển kinh tế."}, {"key": "C", "text": "Vai trò của nhập khẩu."}, {"key": "D", "text": "Vai trò của lạm phát thấp."}], "answer": "B", "explanation": "Phát triển kinh tế bao gồm tăng trưởng kinh tế gắn với chuyển dịch cơ cấu kinh tế hợp lí và tiến bộ xã hội. Việc chuyển dịch cơ cấu giúp phát huy tiềm năng từng ngành, từng vùng và tạo thêm việc làm là vai trò quan trọng của phát triển kinh tế. Loại trừ: A, C, D không phải là nguyên nhân trực tiếp của chuyển dịch cơ cấu ngành, vùng."}, {"id": 6, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Vận dụng", "note": "", "passage": "", "question": "Dự án tạo sản lượng lớn nhưng vi phạm quy định môi trường và làm giảm chất lượng sống của cộng đồng. Nhận định nào phù hợp nhất với yêu cầu phát triển bền vững?", "options": [{"key": "A", "text": "GDP tăng làm vi phạm môi trường không còn ý nghĩa."}, {"key": "B", "text": "Không thể lấy tăng trưởng để thay thế nghĩa vụ pháp luật."}, {"key": "C", "text": "Phát triển kinh tế không liên quan quyền môi trường."}, {"key": "D", "text": "Chỉ cần bồi thường là đủ phát triển bền vững."}], "answer": "B", "explanation": "Phát triển bền vững đòi hỏi sự hài hòa giữa tăng trưởng kinh tế, tiến bộ xã hội và bảo vệ môi trường; mọi chủ thể kinh tế đều phải tuân thủ pháp luật về bảo vệ môi trường. Loại trừ: A và C đều tách rời tăng trưởng khỏi môi trường; D sai vì khắc phục/bồi thường sau thiệt hại không đủ để bảo đảm phát triển bền vững nếu vẫn tiếp diễn vi phạm."}, {"id": 7, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Thông hiểu", "note": "", "passage": "", "question": "Khoản thu nhập một công dân Việt Nam nhận được từ hoạt động lao động hợp pháp ở nước ngoài có liên quan trực tiếp hơn đến chỉ tiêu nào của Việt Nam?", "options": [{"key": "A", "text": "Gini của Việt Nam"}, {"key": "B", "text": "GDP của Việt Nam."}, {"key": "C", "text": "GNI của Việt Nam"}, {"key": "D", "text": "HDI của Việt Nam"}], "answer": "C", "explanation": "GNI (Tổng thu nhập quốc dân) = GDP + Thu nhập ròng từ nước ngoài (thu nhập của công dân trong nước tạo ra ở nước ngoài trừ đi thu nhập của người nước ngoài tạo ra trong nước). Do người lao động là công dân Việt Nam làm việc ở nước ngoài, khoản thu nhập này tính vào GNI của Việt Nam chứ không tính vào GDP của Việt Nam (tính vào GDP của nước sở tại). Loại trừ: A, D là chỉ tiêu xã hội; B chỉ tính trong lãnh thổ Việt Nam."}, {"id": 8, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Vận dụng", "note": "", "passage": "", "question": "Một tỉnh tăng thu ngân sách nhờ khai thác tài nguyên nhưng diện tích rừng giảm nhanh và chi phí phục hồi lớn. Lựa chọn nào phù hợp với phát triển bền vững?", "options": [{"key": "A", "text": "Chỉ theo dõi tốc độ tăng GRDP"}, {"key": "B", "text": "Tăng khai thác để bù chi phí phục hồi"}, {"key": "C", "text": "Bỏ chi phí môi trường khỏi quyết định đầu tư"}, {"key": "D", "text": "Giảm khai thác quá mức, đầu tư công nghệ sạch"}], "answer": "D", "explanation": "Phát triển bền vững yêu cầu khai thác tài nguyên hợp lí, hạn chế suy thoái sinh thái và chuyển sang mô hình tăng trưởng xanh bằng công nghệ sạch. Loại trừ: A, B, C đều chạy theo tăng trưởng nóng bằng mọi giá, làm trầm trọng thêm thiệt hại môi trường và chi phí xã hội."}, {"id": 9, "lesson": "Bài 1. Tăng trưởng và phát triển kinh tế", "lessonNum": 1, "level": "Thông hiểu", "note": "", "passage": "", "question": "HDI và GDP/người cùng được dùng khi đánh giá phát triển, nhưng không thể thay thế hoàn toàn cho nhau vì nguyên nhân nào sau đây?", "options": [{"key": "A", "text": "HDI còn phản ánh sức khỏe và giáo dục"}, {"key": "B", "text": "HDI chỉ phản ánh quy mô sản xuất"}, {"key": "C", "text": "Hai chỉ tiêu đo đúng một nội dung"}, {"key": "D", "text": "GDP/người không phản ánh bất kì sản lượng"}], "answer": "A", "explanation": "GDP/người chỉ phản ánh mức sản lượng/thu nhập bình quân, trong khi HDI (Chỉ số phát triển con người) là chỉ tiêu tổng hợp đánh giá 3 khía cạnh: sức khỏe (tuổi thọ trung bình), giáo dục (số năm đi học) và thu nhập (GNI/người). Do đó hai chỉ tiêu bổ trợ chứ không thay thế hoàn toàn cho nhau. Loại trừ: B, C, D đều sai bản chất định nghĩa."}, {"id": 11, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Nhận biết", "note": "", "passage": "", "question": "Các bên dành cho nhau một số ưu đãi thuế quan đối với một số mặt hàng nhưng chưa xóa bỏ phần lớn hàng rào nội khối. Mức liên kết này là", "options": [{"key": "A", "text": "khu vực mậu dịch tự do giữa các bên."}, {"key": "B", "text": "thỏa thuận thương mại ưu đãi giữa các bên."}, {"key": "C", "text": "liên minh thuế quan của các thành viên."}, {"key": "D", "text": "thị trường chung của các thành viên."}], "answer": "B", "explanation": "Thỏa thuận thương mại ưu đãi (PTA) là cấp độ liên kết kinh tế quốc tế thấp nhất, trong đó các nước giảm thuế quan cho một số mặt hàng nhất định nhưng chưa dỡ bỏ phần lớn rào cản thương mại nội khối. Loại trừ: A (FTA) đã xóa bỏ phần lớn hàng rào nội khối; C và D là các mức độ liên kết cao hơn."}, {"id": 12, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Nhận biết", "note": "", "passage": "", "question": "Các thành viên cắt giảm phần lớn hàng rào thương mại nội khối nhưng mỗi nước vẫn duy trì chính sách thương mại riêng với bên ngoài. Đây là", "options": [{"key": "A", "text": "khu vực mậu dịch tự do giữa các thành viên."}, {"key": "B", "text": "liên minh thuế quan áp dụng thuế ngoài chung."}, {"key": "C", "text": "thị trường chung tự do yếu tố sản xuất."}, {"key": "D", "text": "liên minh kinh tế - tiền tệ phối hợp sâu."}], "answer": "A", "explanation": "Khu vực mậu dịch tự do (FTA) có đặc trưng: xóa bỏ/cắt giảm phần lớn hàng rào thuế quan và phi thuế quan giữa các nước thành viên, nhưng mỗi thành viên vẫn giữ chính sách thuế quan độc lập đối với các nước ngoài khối. Loại trừ: B có biểu thuế chung với bên ngoài; C có thêm tự do di chuyển vốn và lao động; D có thêm đồng tiền chung/chính sách kinh tế chung."}, {"id": 13, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Nhận biết", "note": "", "passage": "", "question": "Một khối kinh tế vừa tự do hóa thương mại nội khối, vừa áp dụng chính sách thuế quan chung với hàng hóa từ ngoài khối. Đây là", "options": [{"key": "A", "text": "liên minh thuế quan giữa các thành viên."}, {"key": "B", "text": "khu vực mậu dịch tự do thông thường."}, {"key": "C", "text": "thỏa thuận thương mại ưu đãi ban đầu."}, {"key": "D", "text": "thị trường chung tự do vốn lao động."}], "answer": "A", "explanation": "Liên minh thuế quan (Customs Union) = Khu vực mậu dịch tự do + Biểu thuế quan chung đối với các nước ngoài khối. Loại trừ: B chưa có thuế quan chung với bên ngoài; C thấp hơn; D cao hơn (có tự do lưu chuyển các yếu tố sản xuất)."}, {"id": 14, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Nhận biết", "note": "", "passage": "", "question": "Trong bối cảnh toàn cầu hóa, một quốc gia chủ động gắn nền kinh tế với các nền kinh tế khác, chia sẻ lợi ích và tuân thủ chuẩn mực chung. Quá trình này là", "options": [{"key": "A", "text": "bảo hộ kinh tế trong phạm vi thị trường nội địa."}, {"key": "B", "text": "hội nhập kinh tế quốc tế giữa các nền kinh tế."}, {"key": "C", "text": "điều tiết kinh tế chỉ bằng công cụ hành chính."}, {"key": "D", "text": "thu hẹp quan hệ kinh tế với các quốc gia khác."}], "answer": "B", "explanation": "Theo SGK GDKT&PL 12 (Kết nối tri thức), hội nhập kinh tế quốc tế là quá trình một quốc gia thực hiện việc gắn kết nền kinh tế của mình với nền kinh tế các quốc gia khác trong khu vực và trên thế giới dựa trên sự chia sẻ lợi ích, đồng thời tuân thủ các chuẩn mực quốc tế chung. Loại trừ: A, C, D đi ngược lại bản chất mở cửa, liên kết."}, {"id": 15, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Nhận biết", "note": "", "passage": "", "question": "Việc Việt Nam tham gia Tổ chức Thương mại Thế giới (WTO) thể hiện cấp độ hội nhập nào sau đây?", "options": [{"key": "A", "text": "Song phương."}, {"key": "B", "text": "Khu vực."}, {"key": "C", "text": "Liên tỉnh."}, {"key": "D", "text": "Toàn cầu."}], "answer": "D", "explanation": "Xét theo phạm vi/cấp độ hội nhập kinh tế quốc tế gồm 3 cấp độ: song phương, khu vực và toàn cầu. WTO là tổ chức thương mại đa phương có phạm vi trên toàn thế giới nên thuộc cấp độ toàn cầu. Loại trừ: A chỉ gồm 2 quốc gia; B trong phạm vi một khu vực địa lí; C thuộc nội địa."}, {"id": 16, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Thông hiểu", "note": "", "passage": "", "question": "Nhận định nào phân biệt đúng ba lớp khái niệm thường gặp trong Bài 2: phạm vi hội nhập, mức độ liên kết và hoạt động kinh tế đối ngoại?", "options": [{"key": "A", "text": "Song phương là mức; FTA là hoạt động; xuất khẩu là phạm vi."}, {"key": "B", "text": "FTA là phạm vi; xuất khẩu là mức; WTO là hoạt động."}, {"key": "C", "text": "Xuất khẩu là phạm vi; WTO là mức; FTA là hoạt động."}, {"key": "D", "text": "Song phương là phạm vi; FTA là mức; xuất khẩu là hoạt động."}], "answer": "D", "explanation": "Phân loại chuẩn theo Bài 2: (1) Phạm vi/cấp độ hội nhập: song phương, khu vực, toàn cầu; (2) Mức độ liên kết kinh tế quốc tế: thỏa thuận thương mại ưu đãi, khu vực mậu dịch tự do (FTA), liên minh thuế quan, thị trường chung, liên minh kinh tế; (3) Hoạt động kinh tế đối ngoại: thương mại quốc tế (xuất khẩu, nhập khẩu), đầu tư quốc tế, dịch vụ thu ngoại tệ. Loại trừ: A, B, C đều gán sai lớp khái niệm."}, {"id": 17, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Thông hiểu", "note": "", "passage": "", "question": "RCEP gồm nhiều nền kinh tế ở châu Á - Thái Bình Dương cùng tham gia một khuôn khổ thương mại tự do. Xét theo phạm vi, RCEP thuộc hội nhập", "options": [{"key": "A", "text": "kinh tế song phương giữa đúng hai bên."}, {"key": "B", "text": "kinh tế toàn cầu trong mọi châu lục."}, {"key": "C", "text": "kinh tế khu vực giữa nhiều nền kinh tế."}, {"key": "D", "text": "kinh tế nội địa giữa các vùng sản xuất."}], "answer": "C", "explanation": "RCEP (Hiệp định Đối tác Kinh tế Toàn diện Khu vực) gồm 10 nước ASEAN và 5 đối tác (Trung Quốc, Nhật Bản, Hàn Quốc, Úc, New Zealand) nằm trong khu vực châu Á – Thái Bình Dương, nên xét theo phạm vi thuộc hội nhập kinh tế khu vực. Loại trừ: A chỉ có 2 nước; B bao phủ toàn thế giới; D nằm trong một quốc gia."}, {"id": 18, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Thông hiểu", "note": "", "passage": "", "question": "Việc Việt Nam trở thành thành viên WTO và thực hiện các nguyên tắc thương mại đa phương chung là biểu hiện rõ nhất của hội nhập", "options": [{"key": "A", "text": "kinh tế khu vực trong phạm vi ASEAN."}, {"key": "B", "text": "kinh tế song phương với một đối tác."}, {"key": "C", "text": "kinh tế nội địa giữa các doanh nghiệp."}, {"key": "D", "text": "kinh tế toàn cầu trong khuôn khổ WTO."}], "answer": "D", "explanation": "Gia nhập WTO và tuân thủ các nguyên tắc thương mại đa phương toàn cầu là biểu hiện tiêu biểu của hội nhập kinh tế toàn cầu. Loại trừ: A (ASEAN là khu vực); B (chỉ 2 bên); C (trong nước)."}, {"id": 19, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Thông hiểu", "note": "", "passage": "", "question": "Doanh nghiệp Việt Nam kí hợp đồng xuất khẩu thủy sản sang Nhật Bản, hàng hóa được giao qua biên giới và thanh toán theo hợp đồng. Đây là", "options": [{"key": "A", "text": "thương mại quốc tế thông qua xuất khẩu hàng hóa."}, {"key": "B", "text": "đầu tư quốc tế bằng việc góp vốn trực tiếp."}, {"key": "C", "text": "dịch vụ quốc tế thông qua du lịch nước ngoài."}, {"key": "D", "text": "liên kết khu vực bằng chính sách thuế quan."}], "answer": "A", "explanation": "Hoạt động mua bán, trao đổi hàng hóa (thủy sản) qua biên giới giữa doanh nghiệp các nước và thanh toán theo hợp đồng là hình thức thương mại quốc tế (cụ thể là xuất khẩu hàng hóa). Loại trừ: B là góp vốn xây dựng/kinh doanh; C là cung cấp dịch vụ du lịch; D là chính sách liên kết giữa các nhà nước."}, {"id": 20, "lesson": "Bài 2. Hội nhập kinh tế quốc tế", "lessonNum": 2, "level": "Vận dụng", "note": "", "passage": "", "question": "Khách Hàn Quốc chi tiêu tại Việt Nam và doanh nghiệp Nhật Bản góp vốn mở nhà máy đều tạo dòng ngoại tệ. Điểm khác nhau cơ bản là", "options": [{"key": "A", "text": "cả hai đều là thương mại hàng hóa quốc tế."}, {"key": "B", "text": "một bên là dịch vụ quốc tế, một bên là đầu tư."}, {"key": "C", "text": "cả hai đều là đầu tư trực tiếp nước ngoài."}, {"key": "D", "text": "một bên là FTA, một bên là liên minh thuế."}], "answer": "B", "explanation": "Khách Hàn Quốc du lịch và chi tiêu tại Việt Nam thuộc nhóm dịch vụ quốc tế thu ngoại tệ (xuất khẩu dịch vụ du lịch tại chỗ); còn doanh nghiệp Nhật Bản góp vốn mở nhà máy sản xuất thuộc đầu tư quốc tế (đầu tư trực tiếp nước ngoài – FDI). Loại trừ: A, C đồng nhất hai hình thức khác bản chất; D là các mức độ liên kết kinh tế."}, {"id": 21, "lesson": "Bài 3. Bảo hiểm", "lessonNum": 3, "level": "Nhận biết", "note": "(Câu 26 trong đề gốc trùng hoàn toàn câu này, đã lược bỏ)", "passage": "", "question": "Trong đời sống kinh tế - xã hội, bản chất cơ bản của bảo hiểm được thể hiện rõ nhất ở hoạt động nào sau đây?", "options": [{"key": "A", "text": "xóa bỏ hoàn toàn mọi rủi ro trong đời sống"}, {"key": "B", "text": "chuyển giao và chia sẻ rủi ro theo cơ chế bảo hiểm"}, {"key": "C", "text": "bảo đảm mọi người nhận lại toàn bộ phí đã đóng"}, {"key": "D", "text": "thay thế trách nhiệm tự phòng ngừa của mỗi cá nhân"}], "answer": "B", "explanation": "Bảo hiểm là một dịch vụ tài chính thông qua đó người tham gia đóng phí để chuyển giao và chia sẻ rủi ro (\"lấy số đông bù số ít\"); khi rủi ro xảy ra sẽ được tổ chức bảo hiểm bồi thường hoặc chi trả theo thỏa thuận/luật định. Loại trừ: A sai vì bảo hiểm không làm biến mất rủi ro; C sai vì người không gặp rủi ro thường không nhận lại toàn bộ phí (trừ một số sản phẩm thương mại có tích lũy); D sai vì cá nhân vẫn phải tự phòng ngừa rủi ro."}, {"id": 22, "lesson": "Bài 3. Bảo hiểm", "lessonNum": 3, "level": "Nhận biết", "note": "", "passage": "", "question": "Loại hình nào có chức năng thay thế hoặc bù đắp một phần thu nhập khi người tham gia gặp các biến cố thuộc phạm vi luật định?", "options": [{"key": "A", "text": "bảo hiểm tài sản theo hợp đồng thương mại"}, {"key": "B", "text": "bảo hiểm y tế trong chăm sóc sức khỏe"}, {"key": "C", "text": "bảo hiểm xã hội do Nhà nước tổ chức"}, {"key": "D", "text": "bảo hiểm trách nhiệm dân sự của chủ xe"}], "answer": "C", "explanation": "Theo định nghĩa Luật BHXH và SGK GDKT&PL 12, bảo hiểm xã hội là sự bảo đảm thay thế hoặc bù đắp một phần thu nhập của người lao động khi họ bị giảm hoặc mất thu nhập do ốm đau, thai sản, tai nạn lao động, bệnh nghề nghiệp, hết tuổi lao động hoặc chết, trên cơ sở đóng vào quỹ BHXH. Loại trừ: A, D thuộc bảo hiểm thương mại về tài sản/trách nhiệm dân sự; B chia sẻ chi phí khám chữa bệnh."}, {"id": 23, "lesson": "Bài 3. Bảo hiểm", "lessonNum": 3, "level": "Nhận biết", "note": "", "passage": "", "question": "Đối với người lao động và người sử dụng lao động thuộc diện pháp luật quy định, loại hình nào bắt buộc phải tham gia?", "options": [{"key": "A", "text": "bảo hiểm xã hội bắt buộc theo luật định"}, {"key": "B", "text": "bảo hiểm tài sản tự nguyện theo hợp đồng"}, {"key": "C", "text": "bảo hiểm con người thương mại theo nhu cầu"}, {"key": "D", "text": "bảo hiểm du lịch quốc tế theo thỏa thuận"}], "answer": "A", "explanation": "Bảo hiểm xã hội bắt buộc là loại hình do Nhà nước tổ chức mà người lao động và người sử dụng lao động thuộc đối tượng luật định bắt buộc phải tham gia. Loại trừ: B, C, D đều là các loại hình bảo hiểm thương mại mang tính tự nguyện theo thỏa thuận."}, {"id": 24, "lesson": "Bài 3. Bảo hiểm", "lessonNum": 3, "level": "Thông hiểu", "note": "", "passage": "", "question": "Đặc điểm nào phản ánh đúng nhất tính linh hoạt của bảo hiểm xã hội tự nguyện đối với người tham gia theo quy định hiện hành?", "options": [{"key": "A", "text": "được nhận lại toàn bộ số tiền sau mỗi năm đóng"}, {"key": "B", "text": "được miễn hoàn toàn nghĩa vụ đóng vào quỹ bảo hiểm"}, {"key": "C", "text": "được tự quyết mọi chế độ và mức hưởng bảo hiểm"}, {"key": "D", "text": "được lựa chọn mức đóng và phương thức đóng phù hợp"}], "answer": "D", "explanation": "Điểm linh hoạt nổi bật của BHXH tự nguyện (dành cho lao động tự do, không thuộc diện bắt buộc) là người tham gia được lựa chọn mức đóng (trong khung luật định) và phương thức đóng (hằng tháng, 3 tháng, 6 tháng, 12 tháng...) phù hợp với thu nhập của mình. Loại trừ: A, B, C đều trái quy định về cơ chế quỹ BHXH."}, {"id": 25, "lesson": "Bài 3. Bảo hiểm", "lessonNum": 3, "level": "Nhận biết", "note": "", "passage": "", "question": "Bảo hiểm y tế do Nhà nước tổ chức hướng trực tiếp nhất tới việc thực hiện nội dung nào đối với người tham gia?", "options": [{"key": "A", "text": "bồi thường thiệt hại tài sản do cháy nổ"}, {"key": "B", "text": "chia sẻ chi phí khám bệnh và chữa bệnh"}, {"key": "C", "text": "trợ cấp thu nhập khi người lao động thất nghiệp"}, {"key": "D", "text": "chi trả trách nhiệm dân sự cho người thứ ba"}], "answer": "B", "explanation": "Bảo hiểm y tế là hình thức bảo hiểm thuộc lĩnh vực chăm sóc sức khỏe cộng đồng do Nhà nước tổ chức thực hiện không vì mục đích lợi nhuận, nhằm trực tiếp hỗ trợ, chia sẻ chi phí khám bệnh và chữa bệnh cho người tham gia. Loại trừ: A, D thuộc bảo hiểm thương mại; C là bảo hiểm thất nghiệp."}, {"id": 27, "lesson": "Bài 3. Bảo hiểm", "lessonNum": 3, "level": "Nhận biết", "note": "(liên hệ Câu 22)", "passage": "", "question": "Loại hình bảo hiểm nào có chức năng thay thế hoặc bù đắp một phần thu nhập khi người tham gia đủ điều kiện nghỉ hưu?", "options": [{"key": "A", "text": "Bảo hiểm xã hội."}, {"key": "B", "text": "Bảo hiểm y tế."}, {"key": "C", "text": "Bảo hiểm tài sản."}, {"key": "D", "text": "Bảo hiểm trách nhiệm dân sự."}], "answer": "A", "explanation": "Chế độ hưu trí (chi trả lương hưu hằng tháng khi người lao động đủ điều kiện về tuổi và thời gian đóng) là một chế độ cốt lõi của Bảo hiểm xã hội, giúp thay thế hoặc bù đắp thu nhập khi hết tuổi lao động. Loại trừ: B chi trả khám chữa bệnh; C, D bồi thường thiệt hại tài sản/trách nhiệm dân sự."}, {"id": 28, "lesson": "Bài 4. An sinh xã hội", "lessonNum": 4, "level": "Nhận biết", "note": "", "passage": "", "question": "Trong hệ thống chính sách xã hội, an sinh xã hội được hiểu đúng nhất là hệ thống chính sách nhằm bảo vệ người dân trước rủi ro và", "options": [{"key": "A", "text": "xóa bỏ hoàn toàn mọi chênh lệch về thu nhập trong xã hội."}, {"key": "B", "text": "giảm nghèo, hỗ trợ tự bảo vệ và bảo đảm ổn định, công bằng xã hội."}, {"key": "C", "text": "thay thế toàn bộ trách nhiệm tự bảo đảm cuộc sống của mỗi cá nhân."}, {"key": "D", "text": "chỉ trợ cấp tiền cho người nghèo khi xảy ra thiên tai lớn."}], "answer": "B", "explanation": "An sinh xã hội là hệ thống các chính sách, chương trình của Nhà nước và các lực lượng xã hội nhằm phòng ngừa, hạn chế, khắc phục rủi ro, giảm nghèo, hỗ trợ người dân tự bảo vệ và bảo đảm ổn định, công bằng xã hội. Loại trừ: A sai vì không thể xóa bỏ hoàn toàn chênh lệch thu nhập trong kinh tế thị trường; C sai vì công dân vẫn có trách nhiệm tự lao động; D quá hẹp (chỉ nói đến trợ giúp khẩn cấp)."}, {"id": 29, "lesson": "Bài 4. An sinh xã hội", "lessonNum": 4, "level": "Thông hiểu", "note": "", "passage": "", "question": "Nội dung nào sau đây thuộc nhóm chính sách hỗ trợ việc làm, thu nhập và giảm nghèo trong hệ thống an sinh xã hội?", "options": [{"key": "A", "text": "Chi trả trợ cấp xã hội thường xuyên cho người khuyết tật nặng."}, {"key": "B", "text": "Hỗ trợ viện phí theo phạm vi quyền lợi bảo hiểm y tế."}, {"key": "C", "text": "Đào tạo nghề, tư vấn việc làm và hỗ trợ sinh kế cho người lao động."}, {"key": "D", "text": "Hỗ trợ khẩn cấp lương thực cho hộ gia đình sau thiên tai."}], "answer": "C", "explanation": "Nhóm chính sách hỗ trợ việc làm, bảo đảm thu nhập và giảm nghèo tập trung vào tạo cơ hội việc làm, đào tạo nghề, tư vấn giới thiệu việc làm, cho vay vốn ưu đãi phát triển sinh kế để người dân tự vươn lên. Loại trừ: A là trợ giúp xã hội thường xuyên; B là chính sách bảo hiểm; D là trợ giúp xã hội khẩn cấp."}, {"id": 30, "lesson": "Bài 4. An sinh xã hội", "lessonNum": 4, "level": "Nhận biết", "note": "", "passage": "", "question": "Một chính sách có mục tiêu giúp người dân phòng ngừa và giảm thiểu rủi ro khi giảm hoặc mất thu nhập thuộc nhóm chính sách", "options": [{"key": "A", "text": "về bảo hiểm trong hệ thống an sinh xã hội của Nhà nước."}, {"key": "B", "text": "bảo đảm dịch vụ xã hội cơ bản cho mọi nhóm dân cư."}, {"key": "C", "text": "trợ giúp xã hội khẩn cấp cho các hộ gặp biến cố."}, {"key": "D", "text": "hỗ trợ việc làm và giảm nghèo cho lao động thất nghiệp."}], "answer": "A", "explanation": "Theo Bài 4 (SGK Kết nối tri thức 12), chính sách bảo hiểm (BHXH, BHYT, BHTN) có mục tiêu trực tiếp là giúp người dân phòng ngừa, giảm thiểu rủi ro khi bị giảm hoặc mất thu nhập do ốm đau, tai nạn, thất nghiệp, tuổi già. Loại trừ: B hướng tới tiếp cận dịch vụ thiết yếu; C khắc phục biến cố đột xuất; D hướng tới tạo sinh kế, việc làm."}, {"id": 31, "lesson": "Bài 5. Lập kế hoạch kinh doanh", "lessonNum": 5, "level": "Thông hiểu", "note": "", "passage": "", "question": "Một nhóm học sinh muốn mở gian hàng đồ tái chế và cần xác định trước mục tiêu, cách triển khai, nguồn lực và rủi ro. Tài liệu cần lập trước hết là", "options": [{"key": "A", "text": "kế hoạch kinh doanh cho ý tưởng dự kiến"}, {"key": "B", "text": "báo cáo kết quả kinh doanh đã thực hiện"}, {"key": "C", "text": "hợp đồng mua bán với mọi khách hàng"}, {"key": "D", "text": "biên bản kiểm kê toàn bộ tài sản"}], "answer": "A", "explanation": "Kế hoạch kinh doanh là văn bản trình bày định hướng, mục tiêu, phân tích điều kiện, chiến lược, nguồn lực và dự kiến rủi ro trước khi triển khai hoạt động kinh doanh. Loại trừ: B là tài liệu tổng kết sau khi đã kinh doanh; C, D là văn bản nghiệp vụ phát sinh trong quá trình hoạt động."}, {"id": 32, "lesson": "Bài 5. Lập kế hoạch kinh doanh", "lessonNum": 5, "level": "Thông hiểu", "note": "", "passage": "", "question": "Khi chủ thể kinh doanh lập trước mục tiêu, thị trường, nguồn lực, cách thực hiện và rủi ro có thể gặp, việc làm đó trực tiếp giúp chủ thể", "options": [{"key": "A", "text": "xóa bỏ hoàn toàn biến động thị trường"}, {"key": "B", "text": "được miễn mọi nghĩa vụ pháp lí"}, {"key": "C", "text": "bảo đảm chắc chắn thu được lợi nhuận"}, {"key": "D", "text": "chủ động định hướng và tổ chức kinh doanh"}], "answer": "D", "explanation": "Vai trò cốt lõi của việc lập kế hoạch kinh doanh là giúp chủ thể xác định rõ tầm nhìn, định hướng hành động, chủ động phân bổ nguồn lực và ứng phó kịp thời với rủi ro. Loại trừ: A, B, C đều chứa các khẳng định tuyệt đối sai thực tế (\"xóa bỏ hoàn toàn\", \"miễn mọi nghĩa vụ\", \"chắc chắn thu được lợi nhuận\")."}, {"id": 33, "lesson": "Bài 5. Lập kế hoạch kinh doanh", "lessonNum": 5, "level": "Nhận biết", "note": "", "passage": "", "question": "Trong bản kế hoạch kinh doanh, nội dung mô tả nét mới, nhu cầu thị trường và cách tạo giá trị cho khách hàng thuộc phần nào sau đây?", "options": [{"key": "A", "text": "bảng quyết toán sau hoạt động"}, {"key": "B", "text": "hồ sơ đăng kí người lao động"}, {"key": "C", "text": "ý tưởng kinh doanh của chủ thể"}, {"key": "D", "text": "biên bản xử lí khiếu nại"}], "answer": "C", "explanation": "Theo các bước lập kế hoạch kinh doanh (Bài 5 – Kết nối tri thức 12), bước đầu tiên là xác định định hướng, ý tưởng kinh doanh, trong đó mô tả rõ sản phẩm/dịch vụ, nét mới, nhu cầu khách hàng và giá trị mang lại. Loại trừ: A, B, D là hồ sơ hành chính – kế toán sau khi vận hành."}, {"id": 34, "lesson": "Bài 5. Lập kế hoạch kinh doanh", "lessonNum": 5, "level": "Nhận biết", "note": "", "passage": "", "question": "Một cửa hàng đặt mục tiêu đạt 300 đơn hàng mỗi tháng sau sáu tháng hoạt động. Nội dung này thuộc thành phần nào của kế hoạch kinh doanh?", "options": [{"key": "A", "text": "mục tiêu kinh doanh cần đạt"}, {"key": "B", "text": "điều kiện về nhà cung cấp"}, {"key": "C", "text": "phân tích rủi ro tiềm ẩn"}, {"key": "D", "text": "kế hoạch bố trí nhân sự"}], "answer": "A", "explanation": "Con số cụ thể \"300 đơn hàng/tháng\" kèm thời hạn \"sau 6 tháng hoạt động\" là biểu hiện điển hình của mục tiêu kinh doanh (cụ thể, đo lường được và có thời hạn). Loại trừ: B, C, D thuộc các bước phân tích điều kiện, rủi ro và kế hoạch nhân sự."}, {"id": 35, "lesson": "Bài 5. Lập kế hoạch kinh doanh", "lessonNum": 5, "level": "Thông hiểu", "note": "", "passage": "", "question": "Khi phân tích khách hàng, đối thủ, nguồn vốn, nhân sự và khả năng cung ứng trước khi mở cửa hàng, chủ thể đang thực hiện nội dung nào?", "options": [{"key": "A", "text": "xây dựng báo cáo thuế định kì"}, {"key": "B", "text": "đánh giá kết quả sau kinh doanh"}, {"key": "C", "text": "phân tích điều kiện thực hiện ý tưởng"}, {"key": "D", "text": "thanh lí toàn bộ hợp đồng"}], "answer": "C", "explanation": "Việc đánh giá các yếu tố bên trong (vốn, nhân sự, khả năng cung ứng) và bên ngoài (khách hàng, đối thủ cạnh tranh – thường theo mô hình SWOT) chính là bước phân tích các điều kiện thực hiện ý tưởng kinh doanh. Loại trừ: A, B, D diễn ra sau khi doanh nghiệp đã hoạt động hoặc chấm dứt hoạt động."}, {"id": 36, "lesson": "Bài 5. Lập kế hoạch kinh doanh", "lessonNum": 5, "level": "Nhận biết", "note": "", "passage": "", "question": "Trong kế hoạch kinh doanh, chuỗi biện pháp và cách thức chủ yếu nhằm chinh phục thị trường, đạt mục tiêu đã xác định được gọi là", "options": [{"key": "A", "text": "nguồn lực kinh doanh"}, {"key": "B", "text": "cơ hội kinh doanh"}, {"key": "C", "text": "kết quả kinh doanh"}, {"key": "D", "text": "chiến lược kinh doanh"}], "answer": "D", "explanation": "Theo SGK GDKT&PL 12, chiến lược kinh doanh là chuỗi các biện pháp, cách thức chủ yếu của chủ thể nhằm chinh phục thị trường, tạo lợi thế cạnh tranh và đạt được mục tiêu kinh doanh đã đề ra. Loại trừ: A là các yếu tố đầu vào; B là điều kiện thuận lợi bên ngoài; C là thành quả đạt được sau thực hiện."}, {"id": 37, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Nhận biết", "note": "", "passage": "", "question": "Một doanh nghiệp lập chính sách vừa bảo đảm hiệu quả kinh doanh, vừa tuân thủ pháp luật, đối xử công bằng và đóng góp cho cộng đồng. Khái niệm phù hợp nhất với tổng thể các việc làm đó là", "options": [{"key": "A", "text": "hoạt động quảng bá thương hiệu của doanh nghiệp"}, {"key": "B", "text": "trách nhiệm xã hội của doanh nghiệp"}, {"key": "C", "text": "chiến lược mở rộng thị trường của doanh nghiệp"}, {"key": "D", "text": "kế hoạch tài chính nội bộ của doanh nghiệp"}], "answer": "B", "explanation": "Trách nhiệm xã hội của doanh nghiệp là toàn bộ trách nhiệm bắt buộc và tự nguyện mà doanh nghiệp thực hiện đối với xã hội thông qua các chính sách và việc làm cụ thể (hiệu quả kinh tế, tuân thủ pháp luật, đạo đức công bằng và đóng góp cộng đồng). Loại trừ: A, C, D chỉ phản ánh từng mảng nghiệp vụ quản trị riêng lẻ."}, {"id": 38, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Nhận biết", "note": "", "passage": "", "question": "Phạm vi trách nhiệm xã hội của doanh nghiệp được hiểu đúng nhất khi bao gồm những trách nhiệm nào phát sinh trong quan hệ với xã hội và các bên liên quan?", "options": [{"key": "A", "text": "chỉ các khoản tài trợ tự nguyện"}, {"key": "B", "text": "chỉ các nghĩa vụ pháp luật bắt buộc"}, {"key": "C", "text": "cả trách nhiệm bắt buộc và tự nguyện"}, {"key": "D", "text": "chỉ trách nhiệm tạo doanh thu lợi nhuận"}], "answer": "C", "explanation": "Trách nhiệm xã hội của doanh nghiệp gồm cả phần bắt buộc (trách nhiệm kinh tế, trách nhiệm pháp lí) và phần tự nguyện (trách nhiệm đạo đức, trách nhiệm nhân văn). Loại trừ: A, B, D đều phiến diện vì dùng từ \"chỉ\"."}, {"id": 39, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Thông hiểu", "note": "", "passage": "", "question": "Doanh nghiệp cải tiến quy trình để sử dụng hiệu quả nguồn lực, duy trì lợi nhuận và bảo đảm việc làm ổn định cho người lao động. Việc làm này thể hiện nổi bật", "options": [{"key": "A", "text": "trách nhiệm kinh tế của doanh nghiệp"}, {"key": "B", "text": "trách nhiệm nhân văn của doanh nghiệp"}, {"key": "C", "text": "trách nhiệm pháp lí của doanh nghiệp"}, {"key": "D", "text": "trách nhiệm quảng bá của doanh nghiệp"}], "answer": "A", "explanation": "Trách nhiệm kinh tế thể hiện ở việc tổ chức sản xuất kinh doanh hiệu quả, sử dụng tiết kiệm nguồn lực, tạo lợi nhuận, sản phẩm chất lượng và bảo đảm việc làm, thu nhập cho người lao động. Loại trừ: B là từ thiện/cộng đồng; C là tuân thủ quy định pháp luật; D không phải một trong 4 hình thức trách nhiệm xã hội."}, {"id": 40, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Nhận biết", "note": "", "passage": "", "question": "Doanh nghiệp kê khai doanh thu trung thực, nộp thuế đúng hạn và thực hiện hồ sơ môi trường theo quy định. Các việc làm này trước hết thuộc", "options": [{"key": "A", "text": "trách nhiệm nhân văn của doanh nghiệp"}, {"key": "B", "text": "trách nhiệm kinh tế của doanh nghiệp"}, {"key": "C", "text": "trách nhiệm đạo đức của doanh nghiệp"}, {"key": "D", "text": "trách nhiệm pháp lí của doanh nghiệp"}], "answer": "D", "explanation": "Kê khai trung thực, nộp thuế đúng hạn và thực hiện thủ tục môi trường theo quy định là các nghĩa vụ bắt buộc do Nhà nước quy định, thuộc trách nhiệm pháp lí. Loại trừ: A, C mang tính tự nguyện; B thiên về hiệu quả sản xuất kinh doanh."}, {"id": 41, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Thông hiểu", "note": "", "passage": "", "question": "Doanh nghiệp chủ động loại bỏ nguyên liệu có nguy cơ gây hại dù quy định hiện hành chưa cấm cụ thể và chấp nhận chi phí cao hơn. Hành vi này thể hiện", "options": [{"key": "A", "text": "trách nhiệm kinh tế của doanh nghiệp"}, {"key": "B", "text": "trách nhiệm đạo đức của doanh nghiệp"}, {"key": "C", "text": "trách nhiệm nhân văn của doanh nghiệp"}, {"key": "D", "text": "trách nhiệm pháp lí của doanh nghiệp"}], "answer": "B", "explanation": "Trách nhiệm đạo đức là việc doanh nghiệp thực hiện những hành vi đúng đắn, công bằng, tránh gây hại cho xã hội và người tiêu dùng vượt trên mức pháp luật bắt buộc (dù luật chưa cấm). Loại trừ: D sai vì pháp luật chưa cấm cụ thể; A sai vì chấp nhận chi phí cao hơn; C thiên về đóng góp từ thiện/phúc lợi cộng đồng."}, {"id": 42, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Nhận biết", "note": "", "passage": "", "question": "Công ty tự nguyện trích quỹ để cấp học bổng cho học sinh khó khăn, không gắn khoản hỗ trợ này với nghĩa vụ bắt buộc nào. Hoạt động đó thuộc", "options": [{"key": "A", "text": "trách nhiệm kinh tế của doanh nghiệp"}, {"key": "B", "text": "trách nhiệm pháp lí của doanh nghiệp"}, {"key": "C", "text": "trách nhiệm nhân văn của doanh nghiệp"}, {"key": "D", "text": "trách nhiệm đạo đức của doanh nghiệp"}], "answer": "C", "explanation": "Trách nhiệm nhân văn (từ thiện) là các hoạt động đóng góp tự nguyện cho cộng đồng, nâng cao chất lượng cuộc sống xã hội (như trao học bổng, xây trường, cứu trợ). Loại trừ: A, B là nghĩa vụ cơ bản/bắt buộc; D là chuẩn mực ứng xử công bằng trong hoạt động kinh doanh."}, {"id": 43, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Thông hiểu", "note": "", "passage": "", "question": "Nội dung nào sau đây thể hiện trực tiếp trách nhiệm kinh tế của doanh nghiệp đối với người lao động trong quá trình tổ chức sản xuất, kinh doanh?", "options": [{"key": "A", "text": "bảo đảm việc làm và thu nhập phù hợp"}, {"key": "B", "text": "nộp đầy đủ thuế theo quy định"}, {"key": "C", "text": "tài trợ chương trình cứu trợ thiên tai"}, {"key": "D", "text": "thực hiện thủ tục môi trường bắt buộc"}], "answer": "A", "explanation": "Đối với người lao động, trách nhiệm kinh tế trực tiếp của doanh nghiệp là tạo và duy trì việc làm ổn định cùng mức thu nhập tương xứng với sức lao động. Loại trừ: B và D là trách nhiệm pháp lí với Nhà nước/xã hội; C là trách nhiệm nhân văn."}, {"id": 44, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Nhận biết", "note": "", "passage": "", "question": "Nội dung nào sau đây thể hiện rõ nhất trách nhiệm pháp lí của doanh nghiệp trong quan hệ với người tiêu dùng và hoạt động kinh doanh?", "options": [{"key": "A", "text": "tặng quà tự nguyện cho khách hàng khó khăn"}, {"key": "B", "text": "mở thêm khóa đào tạo nghề miễn phí"}, {"key": "C", "text": "tổ chức hoạt động cộng đồng tại địa phương"}, {"key": "D", "text": "tuân thủ quy định bảo vệ người tiêu dùng"}], "answer": "D", "explanation": "Từ khóa nhận diện trách nhiệm pháp lí là \"tuân thủ quy định pháp luật\" (Luật Bảo vệ quyền lợi người tiêu dùng, tiêu chuẩn chất lượng, ghi nhãn...). Loại trừ: A, B, C đều thuộc hoạt động tự nguyện/nhân văn."}, {"id": 45, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Thông hiểu", "note": "", "passage": "", "question": "Một doanh nghiệp từ chối quảng cáo gây hiểu lầm dù cách quảng cáo đó có thể làm doanh số tăng nhanh. Việc làm này nổi bật ở yêu cầu", "options": [{"key": "A", "text": "mở rộng thị phần bằng mọi cách"}, {"key": "B", "text": "trung thực và tránh gây hại"}, {"key": "C", "text": "tài trợ nhiều hơn cho cộng đồng"}, {"key": "D", "text": "giảm toàn bộ chi phí nhân sự"}], "answer": "B", "explanation": "Từ chối quảng cáo sai lệch/gây hiểu lầm dù đánh đổi doanh số ngắn hạn thể hiện rõ nguyên tắc đạo đức kinh doanh: trung thực với khách hàng và tránh gây hại cho người tiêu dùng. Loại trừ: A trái đạo đức; C, D không liên quan đến dữ kiện quảng cáo."}, {"id": 46, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Nhận biết", "note": "", "passage": "", "question": "Sau thiên tai, công ty tự nguyện hỗ trợ nhu yếu phẩm và kinh phí cho người dân bị thiệt hại, ngoài các nghĩa vụ bắt buộc. Đây là biểu hiện điển hình của", "options": [{"key": "A", "text": "trách nhiệm kinh tế của doanh nghiệp"}, {"key": "B", "text": "trách nhiệm pháp lí của doanh nghiệp"}, {"key": "C", "text": "trách nhiệm đạo đức của doanh nghiệp"}, {"key": "D", "text": "trách nhiệm nhân văn của doanh nghiệp"}], "answer": "D", "explanation": "Cứu trợ thiên tai, hỗ trợ nhu yếu phẩm và kinh phí tự nguyện cho người dân bị thiệt hại là biểu hiện điển hình của trách nhiệm nhân văn. Loại trừ: A, B, C không phải hoạt động cứu trợ cộng đồng tự nguyện."}, {"id": 47, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Vận dụng", "note": "", "passage": "Công ty V sản xuất đồ uống. Năm 2026, doanh nghiệp cải tiến dây chuyền giúp giảm hao phí nguyên liệu, duy trì việc làm và tăng quỹ đào tạo cho người lao động. V kê khai thuế đầy đủ, vận hành hệ thống xử lí nước thải theo yêu cầu và công bố thành phần sản phẩm rõ ràng. Khi phát hiện một lô bao bì có thể khiến khách hàng hiểu nhầm dù chưa có thiệt hại, công ty chủ động sửa nhãn trước khi bán. Cuối năm, V trích quỹ phúc lợi trao học bổng cho học sinh khó khăn tại địa phương. Ban lãnh đạo cho rằng từng việc làm phải được đánh giá theo bản chất, không dùng hoạt động tốt này để thay thế trách nhiệm khác.", "question": "Từ thông tin về Công ty V, việc chủ động sửa nhãn trước khi bán dù chưa có thiệt hại thể hiện nổi bật trách nhiệm nào đối với người tiêu dùng?", "options": [{"key": "A", "text": "trách nhiệm nhân văn vì hỗ trợ cộng đồng"}, {"key": "B", "text": "trách nhiệm đạo đức vì chủ động tránh gây hiểu nhầm"}, {"key": "C", "text": "trách nhiệm kinh tế vì chắc chắn tăng doanh thu"}, {"key": "D", "text": "trách nhiệm pháp lí vì mọi sửa nhãn đều bắt buộc"}], "answer": "B", "explanation": "Dù chưa phát sinh thiệt hại hay chế tài xử phạt, Công ty V vẫn tự giác sửa bao bì để khách hàng không hiểu nhầm – đây là hành vi trung thực, có lương tâm, thể hiện rõ trách nhiệm đạo đức. Loại trừ: A sai vì đây không phải hoạt động từ thiện; C sai vì sửa nhãn phát sinh chi phí, không chắc chắn tăng doanh thu ngay; D sai vì khẳng định tuyệt đối \"mọi sửa nhãn đều bắt buộc\"."}, {"id": 48, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Vận dụng", "note": "", "passage": "Công ty V sản xuất đồ uống. Năm 2026, doanh nghiệp cải tiến dây chuyền giúp giảm hao phí nguyên liệu, duy trì việc làm và tăng quỹ đào tạo cho người lao động. V kê khai thuế đầy đủ, vận hành hệ thống xử lí nước thải theo yêu cầu và công bố thành phần sản phẩm rõ ràng. Khi phát hiện một lô bao bì có thể khiến khách hàng hiểu nhầm dù chưa có thiệt hại, công ty chủ động sửa nhãn trước khi bán. Cuối năm, V trích quỹ phúc lợi trao học bổng cho học sinh khó khăn tại địa phương. Ban lãnh đạo cho rằng từng việc làm phải được đánh giá theo bản chất, không dùng hoạt động tốt này để thay thế trách nhiệm khác.", "question": "Nếu V dùng khoản học bổng để cho rằng doanh nghiệp có thể bỏ qua nghĩa vụ xử lí nước thải, đánh giá nào sau đây là phù hợp nhất?", "options": [{"key": "A", "text": "hợp lí vì nhân văn cao hơn pháp lí"}, {"key": "B", "text": "hợp lí nếu học bổng có giá trị lớn"}, {"key": "C", "text": "sai vì nghĩa vụ pháp lí không được bù trừ"}, {"key": "D", "text": "sai vì doanh nghiệp không được tài trợ học bổng"}], "answer": "C", "explanation": "Các hình thức trách nhiệm xã hội có vai trò riêng biệt; trách nhiệm pháp lí (xử lí nước thải theo quy chuẩn) là nghĩa vụ bắt buộc, tuyệt đối không thể dùng hoạt động nhân văn/từ thiện để bù trừ hay thay thế. Loại trừ: A, B sai nguyên tắc pháp quyền; D sai vì doanh nghiệp hoàn toàn được khuyến khích tài trợ học bổng."}, {"id": 49, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Vận dụng", "note": "", "passage": "Doanh nghiệp T thi công một khu nhà ở và chịu áp lực tiến độ. Một quản lí cho phép một số lao động vào khu vực nguy cơ cao khi chưa đủ phương tiện bảo hộ theo yêu cầu. Cùng thời điểm, T vẫn nộp thuế đúng hạn, bảo đảm tiền lương và tài trợ kinh phí sửa chữa một trường học gần công trường. Khi bộ phận an toàn phát hiện sự việc, lãnh đạo dừng hạng mục, bổ sung bảo hộ, huấn luyện lại và rà soát quy trình của cả nhà thầu phụ. Doanh nghiệp công khai kết quả khắc phục với người lao động và chủ đầu tư, đồng thời điều chỉnh tiến độ để không tái diễn vi phạm.", "question": "Chi tiết nào trong thông tin cho thấy T có hoạt động thuộc trách nhiệm nhân văn nhưng vẫn tồn tại vấn đề pháp lí cần xử lí riêng?", "options": [{"key": "A", "text": "bảo đảm tiền lương và tiến độ công trình"}, {"key": "B", "text": "tài trợ trường học trong khi thiếu bảo hộ bắt buộc"}, {"key": "C", "text": "nộp thuế và tổ chức huấn luyện lại"}, {"key": "D", "text": "công khai khắc phục với chủ đầu tư"}], "answer": "B", "explanation": "\"Tài trợ kinh phí sửa chữa trường học\" thuộc trách nhiệm nhân văn; còn \"cho lao động vào khu vực nguy cơ cao khi chưa đủ phương tiện bảo hộ theo yêu cầu\" là vi phạm quy định an toàn lao động, thuộc vấn đề pháp lí phải xử lí độc lập. Loại trừ: A (kinh tế), C (pháp lí + khắc phục), D (minh bạch khắc phục) không ghép đúng cặp nhân văn – pháp lí."}, {"id": 50, "lesson": "Bài 6. Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "level": "Vận dụng", "note": "", "passage": "Doanh nghiệp T thi công một khu nhà ở và chịu áp lực tiến độ. Một quản lí cho phép một số lao động vào khu vực nguy cơ cao khi chưa đủ phương tiện bảo hộ theo yêu cầu. Cùng thời điểm, T vẫn nộp thuế đúng hạn, bảo đảm tiền lương và tài trợ kinh phí sửa chữa một trường học gần công trường. Khi bộ phận an toàn phát hiện sự việc, lãnh đạo dừng hạng mục, bổ sung bảo hộ, huấn luyện lại và rà soát quy trình của cả nhà thầu phụ. Doanh nghiệp công khai kết quả khắc phục với người lao động và chủ đầu tư, đồng thời điều chỉnh tiến độ để không tái diễn vi phạm.", "question": "Sau khi phát hiện thiếu bảo hộ, phương án xử lí nào của T thể hiện rõ nhất việc chuyển từ khắc phục sự cố sang quản trị trách nhiệm xã hội bền vững?", "options": [{"key": "A", "text": "chỉ tăng mức tài trợ cho trường học"}, {"key": "B", "text": "chỉ xin lỗi người lao động bị ảnh hưởng"}, {"key": "C", "text": "dừng nguy cơ, huấn luyện và sửa quy trình toàn chuỗi"}, {"key": "D", "text": "tiếp tục thi công rồi bổ sung thiết bị sau."}], "answer": "C", "explanation": "Quản trị trách nhiệm xã hội bền vững không chỉ xử lí phần ngọn mà phải ngăn ngừa tận gốc: dừng ngay hạng mục nguy cơ cao, bổ sung bảo hộ, huấn luyện lại, rà soát quy trình của cả nhà thầu phụ (toàn chuỗi) và điều chỉnh tiến độ để không tái diễn. Loại trừ: A né tránh vấn đề cốt lõi; B mới dừng ở hình thức; D tiếp tục vi phạm an toàn lao động."}], "tfs": [{"id": 1, "topic": "Bài 1 – Chỉ tiêu phát triển kinh tế & tiến bộ xã hội", "lessonNum": 1, "passage": "Quốc gia A có GDP/người 7.200 USD, HDI 0,790, hệ số Gini 0,31 và tỉ lệ nghèo đa chiều 5%. Quốc gia B có GDP/người 7.600 USD, HDI 0,710, hệ số Gini 0,47 và tỉ lệ nghèo đa chiều 13%. Trong hai năm gần đây, GDP của cả A và B đều tăng. A đồng thời mở rộng y tế cơ sở và giáo dục nghề nghiệp, còn B có tốc độ tăng GDP cao hơn nhưng chênh lệch thu nhập giữa các nhóm dân cư tiếp tục nới rộng. Dữ liệu không cho phép kết luận toàn diện về mọi mặt của hai nền kinh tế, nhưng đủ để cho thấy chỉ tiêu bình quân, phát triển con người, nghèo đa chiều và bất bình đẳng phản ánh các khía cạnh khác nhau. Khi so sánh chất lượng phát triển phải kết hợp nhiều chỉ tiêu và tránh suy luận rằng GDP/người cao hơn luôn đồng nghĩa phát triển toàn diện hơn. Hai nước còn khác nhau về cơ cấu ngành và chất lượng môi trường, nhưng tình huống không cung cấp đủ dữ liệu để so sánh chắc chắn hai mặt đó.", "items": [{"key": "a", "level": "Thông hiểu", "statement": "GDP/người của B cao hơn A đủ để khẳng định B có chất lượng phát triển cao hơn A trên mọi phương diện.", "answer": false, "explanation": "GDP/người chỉ đo thu nhập bình quân, không phản ánh toàn diện chất lượng phát triển. Thực tế B có HDI thấp hơn (0,710 < 0,790), bất bình đẳng thu nhập cao hơn (Gini 0,47 > 0,31) và tỉ lệ nghèo đa chiều cao hơn hẳn A (13% > 5%)."}, {"key": "b", "level": "Nhận biết", "statement": "Hệ số Gini của B cao hơn A cho thấy mức bất bình đẳng thu nhập của B lớn hơn A.", "answer": true, "explanation": "Hệ số Gini phản ánh mức độ bất bình đẳng thu nhập (càng cao càng bất bình đẳng). Số liệu cho thấy Gini của B là 0,47 > A là 0,31."}, {"key": "c", "level": "Thông hiểu", "statement": "HDI của A cao hơn B phản ánh A có kết quả tổng hợp tốt hơn ở các chiều sức khỏe, giáo dục và thu nhập.", "answer": true, "explanation": "HDI là chỉ số phát triển con người tổng hợp 3 tiêu chí: sức khỏe (tuổi thọ trung bình), giáo dục và thu nhập. HDI của A (0,790) cao hơn B (0,710) nên kết quả tổng hợp của A tốt hơn."}, {"key": "d", "level": "Vận dụng", "statement": "Từ dữ kiện đã cho có thể kết luận mọi người dân A đều có thu nhập cao hơn mọi người dân B.", "answer": false, "explanation": "Thứ nhất, GDP/người của A (7.200 USD) còn thấp hơn B (7.600 USD). Thứ hai, chỉ tiêu bình quân đầu người không bao giờ cho phép suy luận tuyệt đối về thu nhập của mọi cá nhân trong dân cư."}]}, {"id": 2, "topic": "Bài 1 – Tăng trưởng kinh tế & Phát triển bền vững", "lessonNum": 1, "passage": "Tỉnh P duy trì tốc độ tăng GRDP cao nhờ mở rộng công nghiệp chế biến và khai thác tài nguyên. Sau hai năm, số việc làm tăng nhưng chất lượng không khí giảm, một số nguồn nước bị ô nhiễm và diện tích rừng tự nhiên thu hẹp. Hệ số Gini của tỉnh cũng tăng, trong khi đầu tư cho y tế, giáo dục vùng khó khăn chưa theo kịp tốc độ mở rộng sản xuất. Tỉnh sau đó điều chỉnh kế hoạch: yêu cầu dự án mới sử dụng công nghệ tiết kiệm năng lượng, phục hồi khu vực sinh thái bị suy giảm, tăng đào tạo lao động và ưu tiên giao thông công cộng. Doanh nghiệp được khuyến khích nâng năng suất bằng đổi mới công nghệ thay vì chỉ tăng khai thác tài nguyên. Mục tiêu là duy trì động lực kinh tế nhưng giảm chi phí xã hội và môi trường trong dài hạn. Ngân sách tăng không được xem là lí do trì hoãn xử lí ô nhiễm, vì chi phí môi trường có thể làm giảm chất lượng sống và làm tăng chi phí xã hội.", "items": [{"key": "a", "level": "Thông hiểu", "statement": "Tốc độ tăng GRDP cao trong hai năm đủ để khẳng định tỉnh P đã phát triển bền vững.", "answer": false, "explanation": "Tăng GRDP cao nhưng đánh đổi bằng ô nhiễm không khí, nguồn nước, thu hẹp rừng và gia tăng bất bình đẳng (Gini tăng) là tăng trưởng thiếu bền vững."}, {"key": "b", "level": "Thông hiểu", "statement": "Tăng việc làm là tín hiệu tích cực nhưng không tự động bù đắp mọi tác động tiêu cực về môi trường và bất bình đẳng.", "answer": true, "explanation": "Phát triển bền vững đòi hỏi đạt đồng thời các trụ cột kinh tế, xã hội và môi trường; kết quả tích cực ở việc làm không thể xóa bỏ hay bù trừ thiệt hại sinh thái và phân hóa giàu nghèo."}, {"key": "c", "level": "Vận dụng", "statement": "Đầu tư công nghệ tiết kiệm năng lượng và phục hồi sinh thái phù hợp với định hướng nâng chất lượng tăng trưởng.", "answer": true, "explanation": "Đổi mới công nghệ nâng năng suất và phục hồi môi trường giúp giảm chi phí xã hội dài hạn, chuyển từ tăng trưởng theo chiều rộng (khai thác tài nguyên) sang chiều sâu, bền vững."}, {"key": "d", "level": "Vận dụng", "statement": "Phát triển bền vững yêu cầu địa phương dừng toàn bộ hoạt động công nghiệp để bảo vệ môi trường.", "answer": false, "explanation": "Phát triển bền vững là kết hợp hài hòa giữa phát triển công nghiệp (bằng công nghệ sạch, tiết kiệm năng lượng) với bảo vệ môi trường, không phải cực đoan dừng toàn bộ sản xuất công nghiệp."}]}, {"id": 3, "topic": "Bài 2 – Đầu tư trực tiếp nước ngoài FDI", "lessonNum": 2, "passage": "Chín tháng năm 2026, vốn FDI thực hiện tại Việt Nam đạt khoảng 21,07 tỉ USD, tăng 12,1% so với cùng kỳ năm trước. Công nghiệp chế biến, chế tạo đạt khoảng 17,40 tỉ USD, chiếm 82,6% tổng vốn FDI thực hiện. Nhiều địa phương muốn thu hút dự án có công nghệ cao và yêu cầu doanh nghiệp FDI tăng liên kết với nhà cung cấp trong nước. Tuy nhiên, một tỉnh chỉ chú trọng số lượng dự án, trong khi doanh nghiệp nội địa còn yếu về quản trị, tiêu chuẩn và nhân lực kĩ thuật. Chuyên gia cho rằng vốn FDI lớn chưa tự động tạo chuyển giao công nghệ; hiệu ứng lan tỏa phụ thuộc chất lượng dự án, liên kết sản xuất và năng lực hấp thụ của doanh nghiệp trong nước.", "items": [{"key": "a", "level": "Thông hiểu", "statement": "Công nghiệp chế biến, chế tạo chiếm hơn bốn phần năm tổng vốn FDI thực hiện trong thông tin.", "answer": true, "explanation": "Ta có 4/5 = 80%. Tỉ trọng công nghiệp chế biến, chế tạo là 82,6% > 80% (kiểm tra lại số liệu: 17,40 ÷ 21,07 ≈ 82,58%), tức chiếm hơn bốn phần năm."}, {"key": "b", "level": "Nhận biết", "statement": "Tỉ trọng vốn FDI vào công nghiệp chế biến, chế tạo đạt 82,6% cho thấy đây là lĩnh vực thu hút vốn đầu tư chủ yếu.", "answer": true, "explanation": "Chiếm tới 82,6% tổng vốn FDI thực hiện là tỉ trọng áp đảo, khẳng định đây là lĩnh vực thu hút vốn chủ yếu."}, {"key": "c", "level": "Vận dụng", "statement": "FDI tăng 12,1% đủ để khẳng định công nghệ chắc chắn lan tỏa mạnh sang mọi doanh nghiệp trong nước.", "answer": false, "explanation": "Tăng trưởng quy mô vốn FDI (12,1%) không tự động dẫn tới chuyển giao công nghệ; mức độ lan tỏa còn phụ thuộc chất lượng dự án, liên kết chuỗi cung ứng và năng lực hấp thụ của doanh nghiệp nội địa."}, {"key": "d", "level": "Vận dụng", "statement": "Phát triển nhà cung cấp nội địa và đào tạo nhân lực có thể giúp tăng lợi ích chất lượng từ dòng FDI.", "answer": true, "explanation": "Nâng cao năng lực quản trị, tiêu chuẩn của nhà cung cấp trong nước và chất lượng nhân lực kĩ thuật giúp doanh nghiệp nội địa tham gia sâu vào chuỗi cung ứng FDI và hấp thụ công nghệ hiệu quả hơn."}]}, {"id": 4, "topic": "Bài 2 – Hội nhập kinh tế quốc tế & Nghị quyết 59-NQ/TW", "lessonNum": 2, "passage": "Nghị quyết 59-NQ/TW ngày 24/01/2025 về hội nhập quốc tế trong tình hình mới nhấn mạnh nâng tầm hội nhập, tăng nội lực, nâng cao hiệu quả thực thi cam kết và gắn hội nhập với lợi ích quốc gia - dân tộc. Năm 2026, một ngành hàng của Việt Nam xuất khẩu 60% sang thị trường A, 25% sang thị trường B và 15% sang các thị trường khác. Khi A bất ngờ tăng yêu cầu kĩ thuật, doanh nghiệp bị giảm đơn hàng. Hiệp hội ngành hàng đề xuất mở rộng thị trường B và các thị trường mới, đầu tư tiêu chuẩn sản phẩm, phát triển nguồn nguyên liệu trong nước và nâng năng lực dự báo. Mục tiêu là tiếp tục hội nhập nhưng giảm phụ thuộc quá mức vào một thị trường và tăng khả năng chống chịu.", "items": [{"key": "a", "level": "Nhận biết", "statement": "Thị trường A chiếm tỉ trọng xuất khẩu lớn nhất của ngành hàng trong tình huống.", "answer": true, "explanation": "Thị trường A chiếm 60%, lớn hơn nhiều so với thị trường B (25%) và các thị trường khác (15%)."}, {"key": "b", "level": "Vận dụng", "statement": "Nếu đơn hàng từ A giảm một nửa và các thị trường khác không đổi, tổng xuất khẩu của ngành có thể giảm khoảng 30%.", "answer": true, "explanation": "Tính toán trực tiếp: thị trường A chiếm 60% tổng xuất khẩu; khi đơn hàng từ A giảm một nửa (giảm 50%) thì mức giảm trên tổng xuất khẩu toàn ngành là 60% × 50% = 30%."}, {"key": "c", "level": "Thông hiểu", "statement": "Đa dạng hóa thị trường trái với yêu cầu xây dựng nền kinh tế độc lập, tự chủ trong hội nhập.", "answer": false, "explanation": "Đa dạng hóa thị trường giúp tránh lệ thuộc quá mức vào một đối tác duy nhất, tăng khả năng chống chịu trước biến động bên ngoài – đây chính là giải pháp củng cố nền kinh tế độc lập, tự chủ trong hội nhập."}, {"key": "d", "level": "Vận dụng", "statement": "Nâng tiêu chuẩn sản phẩm và phát triển nguồn nguyên liệu trong nước phù hợp với tinh thần tăng nội lực khi hội nhập.", "answer": true, "explanation": "Chủ động nguồn nguyên liệu nội địa và nâng chuẩn chất lượng sản phẩm giúp nâng cao giá trị gia tăng và sức cạnh tranh từ bên trong, hoàn toàn phù hợp tinh thần \"tăng nội lực\" của Nghị quyết 59-NQ/TW."}]}, {"id": 5, "topic": "Bài 4 – Chuẩn nghèo đa chiều trong An sinh xã hội", "lessonNum": 4, "passage": "Năm 2026, chuẩn nghèo đa chiều giai đoạn 2022-2025 tiếp tục được sử dụng đến hết ngày 31/12/2026 để đo lường thiếu hụt về thu nhập và khả năng tiếp cận các dịch vụ xã hội cơ bản, đồng thời làm căn cứ xác định đối tượng thực hiện chính sách giảm nghèo và an sinh. Hộ A có thu nhập thấp nhưng tiếp cận khá đầy đủ giáo dục, y tế và nước sạch; hộ B có thu nhập cao hơn nhưng thiếu nhà ở an toàn và gặp khó khăn trong tiếp cận một số dịch vụ thiết yếu. Cán bộ thống kê cho biết không thể chỉ dựa vào một dấu hiệu riêng lẻ để kết luận mức độ nghèo đa chiều của từng hộ, mà phải đối chiếu đủ tiêu chí theo chuẩn đang áp dụng. Việc xác định hộ nghèo, hộ cận nghèo vì thế phải dựa vào đầy đủ ngưỡng và chỉ số thiếu hụt theo chuẩn đang có hiệu lực. Một cải thiện ở một chiều có thể làm giảm mức thiếu hụt nhưng không tự động xóa các thiếu hụt khác, nên kết luận phải nằm trong giới hạn thông tin được cung cấp.", "items": [{"key": "a", "level": "Nhận biết", "statement": "Năm 2026 vẫn tiếp tục sử dụng chuẩn nghèo đa chiều giai đoạn trước theo quy định chuyển tiếp.", "answer": true, "explanation": "Thông tin nêu rõ chuẩn nghèo đa chiều giai đoạn 2022–2025 tiếp tục được áp dụng đến hết ngày 31/12/2026."}, {"key": "b", "level": "Nhận biết", "statement": "Chuẩn nghèo đa chiều chỉ đo thu nhập, không xem khả năng tiếp cận dịch vụ xã hội cơ bản.", "answer": false, "explanation": "Chuẩn nghèo đa chiều kết hợp đo lường cả hai tiêu chí: thu nhập và mức độ thiếu hụt dịch vụ xã hội cơ bản (y tế, giáo dục, nhà ở, nước sạch – vệ sinh, thông tin, việc làm)."}, {"key": "c", "level": "Thông hiểu", "statement": "Từ dữ kiện mô tả chưa đủ để kết luận chính xác hộ A hay B thuộc hộ nghèo nếu chưa đối chiếu đủ tiêu chí.", "answer": true, "explanation": "Muốn xếp loại hộ nghèo hay hộ cận nghèo phải đối chiếu đầy đủ ngưỡng thu nhập cụ thể (khu vực nông thôn/thành thị) và số chỉ số thiếu hụt theo chuẩn hiện hành, không thể kết luận cảm tính từ mô tả định tính."}, {"key": "d", "level": "Vận dụng", "statement": "Hộ có thu nhập cao hơn hộ khác thì chắc chắn không thể có bất kỳ thiếu hụt đa chiều nào.", "answer": false, "explanation": "Thực tế trong tình huống cho thấy hộ B có thu nhập cao hơn hộ A nhưng vẫn thiếu nhà ở an toàn và gặp khó khăn khi tiếp cận dịch vụ thiết yếu. Thu nhập cao hơn không tự động xóa bỏ các chiều thiếu hụt dịch vụ cơ bản."}]}, {"id": 6, "topic": "Bài 4 – Trợ cấp hưu trí xã hội & Luật BHXH 2024", "lessonNum": 4, "passage": "Ông P 76 tuổi là công dân Việt Nam, không hưởng lương hưu hoặc trợ cấp bảo hiểm xã hội hằng tháng và đã gửi văn bản đề nghị hưởng trợ cấp hưu trí xã hội. Bà Q 72 tuổi cũng không hưởng lương hưu, thuộc hộ cận nghèo và có văn bản đề nghị. Cán bộ tiếp nhận giải thích rằng chính sách trợ cấp hưu trí xã hội không phải lương hưu từ quá trình đóng bảo hiểm xã hội; độ tuổi và điều kiện được xác định theo pháp luật. Cán bộ cũng nhấn mạnh trợ cấp hưu trí xã hội nhằm tạo một tầng bảo đảm thu nhập cho người cao tuổi đủ điều kiện, không đòi hỏi phải có đủ số năm đóng như lương hưu bảo hiểm xã hội. Vì vậy, tuổi, tình trạng hưởng lương hưu và văn bản đề nghị đều là dữ kiện có chức năng. Việc xét hưởng phải dựa trên điều kiện pháp luật tại thời điểm giải quyết hồ sơ.", "items": [{"key": "a", "level": "Nhận biết", "statement": "Trợ cấp xã hội và bảo hiểm xã hội đều thuộc hệ thống chính sách an sinh xã hội nhằm bảo đảm thu nhập và ổn định đời sống cho người dân.", "answer": true, "explanation": "Theo Bài 4 (SGK Kết nối tri thức 12), hệ thống an sinh xã hội gồm 4 nhóm chính sách, trong đó có chính sách bảo hiểm và chính sách trợ giúp xã hội, cùng hướng tới bảo đảm thu nhập và ổn định đời sống nhân dân."}, {"key": "b", "level": "Thông hiểu", "statement": "Trợ cấp hưu trí xã hội và lương hưu từ bảo hiểm xã hội là hai cơ chế hoàn toàn đồng nhất.", "answer": false, "explanation": "Hai cơ chế khác nhau về bản chất: lương hưu BHXH dựa trên nguyên tắc đóng – hưởng (phải đóng BHXH đủ số năm theo luật định vào quỹ BHXH), còn trợ cấp hưu trí xã hội là tầng bảo đảm thu nhập do ngân sách nhà nước chi trả cho người cao tuổi đủ điều kiện mà không đòi hỏi quá trình đóng BHXH."}, {"key": "c", "level": "Vận dụng", "statement": "Ông P có thể được xem xét hưởng trợ cấp hưu trí xã hội nếu đáp ứng đầy đủ các điều kiện luật định nêu trong tình huống.", "answer": true, "explanation": "Căn cứ Điều 21 Luật Bảo hiểm xã hội 2024 (có hiệu lực từ 01/7/2025), công dân Việt Nam từ đủ 75 tuổi trở lên, không hưởng lương hưu hoặc trợ cấp BHXH hằng tháng và có văn bản đề nghị thì được hưởng trợ cấp hưu trí xã hội. Ông P (76 tuổi) đáp ứng đầy đủ các điều kiện này."}, {"key": "d", "level": "Vận dụng", "statement": "Bà Q chắc chắn bị loại vì người dưới 75 tuổi không có bất kỳ ngoại lệ nào.", "answer": false, "explanation": "Căn cứ Điều 21 Luật Bảo hiểm xã hội 2024, pháp luật có quy định ngoại lệ cho người từ đủ 70 tuổi đến dưới 75 tuổi thuộc hộ nghèo, hộ cận nghèo (không hưởng lương hưu/trợ cấp BHXH hằng tháng và có văn bản đề nghị) vẫn được hưởng trợ cấp hưu trí xã hội. Bà Q 72 tuổi và thuộc hộ cận nghèo nên vẫn thuộc diện được xem xét hưởng, không bị loại."}]}, {"id": 7, "topic": "Bài 6 – Công ty E & Trách nhiệm xã hội của doanh nghiệp", "lessonNum": 6, "passage": "Công ty E hoạt động trong lĩnh vực sản xuất vật liệu xây dựng. Bên cạnh việc kê khai thuế đầy đủ và trả lương đúng hạn cho người lao động, công ty đầu tư hệ thống lọc bụi, xử lí khí thải đạt chuẩn và tổ chức trao quà Tết cho các hộ nghèo tại địa phương. Tuy nhiên, khi mở rộng một phân xưởng mới, bộ phận quản lí của công ty đề xuất tạm bỏ qua thủ tục đánh giá tác động môi trường để kịp tiến độ giao hàng cuối năm, cho rằng công ty đã đóng góp nhiều cho hoạt động từ thiện ở địa phương. Bộ phận pháp chế phản biện rằng mọi cơ sở sản xuất phải tuân thủ nghiêm quy định pháp luật về môi trường.", "items": [{"key": "a", "level": "Nhận biết", "statement": "Trách nhiệm xã hội của doanh nghiệp bao gồm trách nhiệm kinh tế, trách nhiệm pháp lí, trách nhiệm đạo đức và trách nhiệm nhân văn.", "answer": true, "explanation": "Đây là 4 hình thức cơ bản của trách nhiệm xã hội của doanh nghiệp được trình bày chính xác trong Bài 6 (SGK GDKT&PL 12 – Kết nối tri thức)."}, {"key": "b", "level": "Thông hiểu", "statement": "Việc đầu tư hệ thống lọc bụi và xử lí khí thải đạt chuẩn thể hiện trách nhiệm của doanh nghiệp trong việc bảo vệ môi trường sống.", "answer": true, "explanation": "Đầu tư hệ thống xử lí khí thải, lọc bụi đạt quy chuẩn trực tiếp hạn chế phát thải gây ô nhiễm, thực hiện đúng trách nhiệm bảo vệ môi trường của doanh nghiệp sản xuất."}, {"key": "c", "level": "Vận dụng", "statement": "Hoạt động trao quà Tết cho hộ nghèo có thể thay thế cho nghĩa vụ thực hiện thủ tục đánh giá tác động môi trường theo quy định.", "answer": false, "explanation": "Trao quà Tết là trách nhiệm nhân văn (tự nguyện), còn lập báo cáo đánh giá tác động môi trường là trách nhiệm pháp lí (bắt buộc). Không được dùng hoạt động tự nguyện để thay thế hay miễn trừ nghĩa vụ pháp lí."}, {"key": "d", "level": "Vận dụng", "statement": "Ý kiến phản biện của bộ phận pháp chế là đúng đắn vì công dân và doanh nghiệp khi điều hành sản xuất phải đặt việc tuân thủ pháp luật làm nền tảng.", "answer": true, "explanation": "Trong quản trị doanh nghiệp, tuân thủ pháp luật là nguyên tắc bắt buộc và là nền tảng tối thiểu trước khi nói tới các trách nhiệm tự nguyện khác."}]}, {"id": 8, "topic": "Bài 6 – Công ty K đầu tư tiết kiệm năng lượng", "lessonNum": 6, "passage": "Công ty K đầu tư 3 tỉ đồng thay hệ thống chiếu sáng và máy nén khí nhằm giảm tiêu thụ điện. Trước đầu tư, chi phí điện bình quân 4 tỉ đồng/năm; sau đầu tư còn 3 tỉ đồng/năm. K đặt mục tiêu dùng khoản tiết kiệm để duy trì đào tạo an toàn và một phần chương trình hỗ trợ cộng đồng. Sau hai năm, số liệu nội bộ cho thấy mức tiết kiệm ổn định như kế hoạch. Bộ phận truyền thông muốn tuyên bố \"đầu tư này chứng minh K đã hoàn thành toàn bộ trách nhiệm xã hội\". Ban giám đốc không đồng ý vì hiệu quả tài chính và môi trường chỉ là một phần trong hệ thống trách nhiệm; doanh nghiệp vẫn phải duy trì chất lượng sản phẩm, quyền lợi người lao động, tuân thủ pháp luật và quan hệ công bằng với khách hàng, đối tác. K tiếp tục theo dõi lượng điện tiêu thụ, chi phí bảo trì, số sự cố và phản hồi người lao động để kiểm tra xem khoản đầu tư có tạo hiệu quả như dự kiến hay không; số liệu này được cập nhật định kì thay vì chỉ dùng một kết quả thuận lợi để quảng bá.", "items": [{"key": "a", "level": "Thông hiểu", "statement": "Mức tiết kiệm chi phí điện hằng năm của K là 1 tỉ đồng.", "answer": true, "explanation": "Mức tiết kiệm hằng năm = Chi phí trước đầu tư − Chi phí sau đầu tư = 4 tỉ − 3 tỉ = 1 tỉ đồng/năm."}, {"key": "b", "level": "Vận dụng", "statement": "Thời gian hoàn vốn đơn giản của khoản đầu tư là khoảng 3 năm nếu mức tiết kiệm giữ ổn định.", "answer": true, "explanation": "Thời gian hoàn vốn đơn giản = Vốn đầu tư ban đầu ÷ Mức tiết kiệm hằng năm = 3 tỉ ÷ 1 tỉ/năm = 3 năm."}, {"key": "c", "level": "Vận dụng", "statement": "Đạt thời gian hoàn vốn 3 năm đủ để kết luận K đã hoàn thành toàn bộ trách nhiệm xã hội.", "answer": false, "explanation": "Hiệu quả tài chính và tiết kiệm điện mới chỉ là một phần của trách nhiệm kinh tế và môi trường; doanh nghiệp vẫn phải bảo đảm đồng thời chất lượng sản phẩm, quyền lợi người lao động, tuân thủ pháp luật và quan hệ công bằng với khách hàng, đối tác."}, {"key": "d", "level": "Vận dụng", "statement": "Dùng một phần khoản tiết kiệm để đào tạo an toàn và hỗ trợ cộng đồng có thể tạo đồng thời giá trị kinh tế và xã hội.", "answer": true, "explanation": "Khoản đầu tư vừa giúp doanh nghiệp giảm chi phí vận hành (giá trị kinh tế), vừa nâng cao an toàn cho người lao động và hỗ trợ cộng đồng (giá trị xã hội), tạo ra phát triển bền vững."}]}]};
+
+    const STORAGE_KEY = 'gdktpl12_ck1_2026_v1';
+    const EXAM_DURATION_SEC = 45 * 60;
+
+    let state = {
+      mode: 'practice', // 'practice' | 'exam'
+      examScope: 'standard343', // 'standard343' | 'all'
+      examMcqIds: [],
+      examTfIds: [],
+      examSubmitted: false,
+      timerSeconds: EXAM_DURATION_SEC,
+      timerRunning: false,
+      activeTab: 'part1',
+      mcqAnswers: {}, // { [id]: 'A'|'B'|'C'|'D' } (original key)
+      tfAnswers: {},  // { [id]: { a: true/false, ... } }
+      bookmarks: { mcq: [], tf: [] },
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      mcqOrder: RAW_DATA.mcqs.map(q => q.id),
+      optionOrder: {}, // { [id]: ['A','B','C','D'] }
+      filters: { lesson: 'all', level: 'all', status: 'all', search: '' },
+      ui: { theme: 'light', spacing: 'normal', fontSize: 'base' },
+      memorizeBlur: false,
+      essayDrafts: { case1: '', case2: '' },
+      essayReveal: { case1: false, case2: false }
+    };
+
+    let timerInterval = null;
+    let modalCallback = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            state.mcqAnswers = parsed.mcqAnswers || {};
+            state.tfAnswers = parsed.tfAnswers || {};
+            state.bookmarks = parsed.bookmarks || { mcq: [], tf: [] };
+            state.ui = Object.assign(state.ui, parsed.ui || {});
+            state.essayDrafts = Object.assign(state.essayDrafts, parsed.essayDrafts || {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mcqAnswers: state.mcqAnswers,
+          tfAnswers: state.tfAnswers,
+          bookmarks: state.bookmarks,
+          ui: state.ui,
+          essayDrafts: state.essayDrafts
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openModal(title, body, onConfirm, confirmText = 'Xác nhận') {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modalConfirm').textContent = confirmText;
+      modalCallback = onConfirm;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initOptionOrders(shouldShuffle) {
+      const map = {};
+      RAW_DATA.mcqs.forEach(q => {
+        const keys = q.options.map(o => o.key);
+        map[q.id] = shouldShuffle ? shuffleArray(keys) : keys;
+      });
+      state.optionOrder = map;
+    }
+
+    function generateStandard343Ids() {
+      state.examMcqIds = shuffleArray(RAW_DATA.mcqs.map(q => q.id)).slice(0, 12).sort((a, b) => a - b);
+      state.examTfIds = shuffleArray(RAW_DATA.tfs.map(q => q.id)).slice(0, 4).sort((a, b) => a - b);
+    }
+
+    function getActiveMcqList() {
+      const byId = new Map(RAW_DATA.mcqs.map(q => [q.id, q]));
+      if (state.mode === 'exam' && state.examScope === 'standard343') {
+        if (state.examMcqIds.length === 0) generateStandard343Ids();
+        const ids = state.shuffleQuestions ? state.mcqOrder.filter(id => state.examMcqIds.includes(id)) : state.examMcqIds;
+        return ids.map(id => byId.get(id)).filter(Boolean);
+      }
+      return state.mcqOrder.map(id => byId.get(id)).filter(Boolean);
+    }
+
+    function getActiveTfList() {
+      if (state.mode === 'exam' && state.examScope === 'standard343') {
+        if (state.examTfIds.length === 0) generateStandard343Ids();
+        return RAW_DATA.tfs.filter(q => state.examTfIds.includes(q.id));
+      }
+      return RAW_DATA.tfs;
+    }
+
+    function calcTfQuestionPoints(q) {
+      const ans = state.tfAnswers[q.id] || {};
+      let correctCount = 0;
+      q.items.forEach(it => {
+        if (ans[it.key] === it.answer) correctCount++;
+      });
+      if (correctCount === 1) return 0.1;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 4) return 1.0;
+      return 0;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      state.timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!state.timerRunning || state.examSubmitted) return;
+        if (state.timerSeconds > 0) {
+          state.timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          state.timerRunning = false;
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+      state.timerRunning = false;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const btn = document.getElementById('btnTimerToggle');
+      if (disp) disp.textContent = formatTime(state.timerSeconds);
+      if (btn) btn.textContent = state.timerRunning ? 'Tạm dừng' : 'Tiếp tục';
+    }
+
+    function applyUI() {
+      const root = document.documentElement;
+      if (state.ui.theme === 'dark') {
+        root.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'Sáng';
+      } else {
+        root.classList.remove('dark');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeLabel').textContent = 'Tối';
+      }
+      root.setAttribute('data-spacing', state.ui.spacing);
+      root.setAttribute('data-fontsize', state.ui.fontSize);
+
+      document.querySelectorAll('[data-spacing-btn]').forEach(b => {
+        const active = b.getAttribute('data-spacing-btn') === state.ui.spacing;
+        b.className = active
+          ? 'px-2 py-1 rounded-md font-semibold bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs transition-colors'
+          : 'px-2 py-1 rounded-md font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors';
+      });
+
+      document.querySelectorAll('[data-font-btn]').forEach(b => {
+        const active = b.getAttribute('data-font-btn') === state.ui.fontSize;
+        b.className = active
+          ? 'px-2 py-1 rounded-md font-bold bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs transition-colors'
+          : 'px-2 py-1 rounded-md font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors';
+      });
+
+      // Mode buttons
+      const pBtn = document.getElementById('btnModePractice');
+      const eBtn = document.getElementById('btnModeExam');
+      if (state.mode === 'practice') {
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-xs transition-all';
+        eBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        document.getElementById('examBar').classList.add('hidden');
+        document.getElementById('examResultCard').classList.add('hidden');
+      } else {
+        eBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs transition-all';
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        document.getElementById('examBar').classList.remove('hidden');
+        if (state.examSubmitted) {
+          document.getElementById('examResultCard').classList.remove('hidden');
+        } else {
+          document.getElementById('examResultCard').classList.add('hidden');
+        }
+      }
+
+      // Exam scope buttons
+      const sStd = document.getElementById('btnScopeStandard');
+      const sAll = document.getElementById('btnScopeAll');
+      sStd.className = state.examScope === 'standard343'
+        ? 'px-2.5 py-1 rounded-md font-semibold bg-white text-indigo-700 shadow-xs transition-colors'
+        : 'px-2.5 py-1 rounded-md font-semibold text-white/80 hover:text-white transition-colors';
+      sAll.className = state.examScope === 'all'
+        ? 'px-2.5 py-1 rounded-md font-semibold bg-white text-indigo-700 shadow-xs transition-colors'
+        : 'px-2.5 py-1 rounded-md font-semibold text-white/80 hover:text-white transition-colors';
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isAct = btn.getAttribute('data-tab') === state.activeTab;
+        btn.className = isAct
+          ? 'tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs transition-all'
+          : 'tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-all';
+      });
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('view-' + state.activeTab).classList.remove('hidden');
+
+      // Shuffle toggle buttons
+      const sq = document.getElementById('btnShuffleQ');
+      sq.className = state.shuffleQuestions
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white border border-indigo-600 transition-colors'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+
+      const so = document.getElementById('btnShuffleOpt');
+      so.className = state.shuffleOptions
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white border border-indigo-600 transition-colors'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+
+      // Badges
+      document.getElementById('tabBadgeP1').textContent = getActiveMcqList().length;
+      document.getElementById('tabBadgeP2').textContent = getActiveTfList().length;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function levelBadgeClass(level) {
+      if (level.includes('Nhận biết')) return 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300';
+      if (level.includes('Thông hiểu')) return 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300';
+      return 'bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300';
+    }
+
+    function renderPart1() {
+      const container = document.getElementById('mcqContainer');
+      const activeList = getActiveMcqList();
+      const showFeedback = state.mode === 'practice' || state.examSubmitted;
+
+      // Update stats
+      let done = 0, correct = 0, wrong = 0;
+      activeList.forEach(q => {
+        const a = state.mcqAnswers[q.id];
+        if (a) {
+          done++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      document.getElementById('p1Done').textContent = `${done}/${activeList.length}`;
+      document.getElementById('p1Correct').textContent = correct;
+      document.getElementById('p1Wrong').textContent = wrong;
+      document.getElementById('p1ScoreWrap').classList.toggle('hidden', !showFeedback);
+      const pct = activeList.length ? Math.round((done / activeList.length) * 100) : 0;
+      document.getElementById('p1ProgressBar').style.width = pct + '%';
+
+      // Apply filters
+      const f = state.filters;
+      const qLower = f.search.trim().toLowerCase();
+      const filtered = activeList.filter(q => {
+        if (f.lesson !== 'all' && String(q.lessonNum) !== String(f.lesson)) return false;
+        if (f.level !== 'all' && q.level !== f.level) return false;
+        const ans = state.mcqAnswers[q.id];
+        if (f.status === 'unanswered' && ans) return false;
+        if (f.status === 'correct' && (!ans || ans !== q.answer)) return false;
+        if (f.status === 'wrong' && (!ans || ans === q.answer)) return false;
+        if (f.status === 'bookmarked' && !state.bookmarks.mcq.includes(q.id)) return false;
+        if (qLower) {
+          const hay = (q.question + ' ' + q.options.map(o => o.text).join(' ') + ' ' + q.passage + ' câu ' + q.id).toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <p class="text-slate-500 dark:text-slate-400 font-medium">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+            <button id="btnClearFiltersP1" type="button" class="mt-3 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold">Xóa bộ lọc</button>
+          </div>`;
+        const clr = document.getElementById('btnClearFiltersP1');
+        if (clr) clr.addEventListener('click', () => {
+          state.filters = { lesson: 'all', level: 'all', status: 'all', search: '' };
+          document.getElementById('filterLessonP1').value = 'all';
+          document.getElementById('filterLevelP1').value = 'all';
+          document.getElementById('filterStatusP1').value = 'all';
+          document.getElementById('searchP1').value = '';
+          renderPart1();
+        });
+        return;
+      }
+
+      const displayLabels = ['A', 'B', 'C', 'D'];
+      const html = filtered.map((q) => {
+        const userAns = state.mcqAnswers[q.id];
+        const isBookmarked = state.bookmarks.mcq.includes(q.id);
+        const order = state.optionOrder[q.id] || ['A', 'B', 'C', 'D'];
+        const optByKey = {};
+        q.options.forEach(o => optByKey[o.key] = o.text);
+
+        let cardBorder = 'border-slate-200/80 dark:border-slate-800';
+        if (showFeedback && userAns) {
+          cardBorder = userAns === q.answer
+            ? 'border-emerald-400/70 dark:border-emerald-700/70'
+            : 'border-rose-400/70 dark:border-rose-700/70';
+        }
+
+        const passageHtml = q.passage ? `
+          <div class="mb-3.5 p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border-l-4 border-blue-500 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <div class="font-bold text-blue-700 dark:text-blue-400 text-xs uppercase tracking-wide mb-1">Đọc thông tin tình huống</div>
+            ${escapeHtml(q.passage)}
+          </div>` : '';
+
+        const noteHtml = q.note ? `<span class="text-xs italic text-slate-500 dark:text-slate-400 ml-1">${escapeHtml(q.note)}</span>` : '';
+
+        const optionsHtml = order.map((origKey, idx) => {
+          const dispLetter = displayLabels[idx];
+          const isSelected = userAns === origKey;
+          const isCorrectKey = q.answer === origKey;
+
+          let btnCls = 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/90 dark:border-slate-700/80 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 text-slate-800 dark:text-slate-100';
+          let badgeCls = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600';
+          let iconRight = '';
+
+          if (showFeedback && userAns) {
+            if (isCorrectKey) {
+              btnCls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100 font-medium';
+              badgeCls = 'bg-emerald-600 text-white border border-emerald-600';
+              iconRight = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-bold text-sm">✓</span>';
+            } else if (isSelected && !isCorrectKey) {
+              btnCls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100';
+              badgeCls = 'bg-rose-600 text-white border border-rose-600';
+              iconRight = '<span class="ml-auto text-rose-600 dark:text-rose-400 font-bold text-sm">✕</span>';
+            } else {
+              btnCls = 'bg-slate-50/40 dark:bg-slate-800/30 border-slate-200/60 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-75';
+            }
+          } else if (isSelected) {
+            btnCls = 'bg-blue-50 dark:bg-blue-950/60 border-blue-500 ring-1 ring-blue-500 text-blue-950 dark:text-blue-100 font-medium';
+            badgeCls = 'bg-blue-600 text-white border border-blue-600';
+          }
+
+          return `
+            <button type="button" data-mcq-id="${q.id}" data-orig-key="${origKey}" class="opt-btn w-full text-left rounded-xl border flex items-start gap-3 transition-all ${btnCls}">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${dispLetter}</span>
+              <span class="text-sm sm:text-[15px] leading-snug">${escapeHtml(optByKey[origKey])}</span>
+              ${iconRight}
+            </button>`;
+        }).join('');
+
+        let explainHtml = '';
+        if (showFeedback && (userAns || state.examSubmitted)) {
+          const correctDispIdx = order.indexOf(q.answer);
+          const correctDispLetter = displayLabels[correctDispIdx] || q.answer;
+          const isRight = userAns === q.answer;
+          const statusBanner = !userAns
+            ? `<span class="font-bold text-amber-700 dark:text-amber-300">Chưa chọn · Đáp án đúng: ${correctDispLetter}</span>`
+            : isRight
+              ? `<span class="font-bold text-emerald-700 dark:text-emerald-300">✓ Chính xác! Đáp án: ${correctDispLetter}</span>`
+              : `<span class="font-bold text-rose-700 dark:text-rose-300">✕ Chưa đúng · Đáp án đúng là ${correctDispLetter}</span>`;
+
+          explainHtml = `
+            <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-xs sm:text-sm leading-relaxed">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                ${statusBanner}
+                ${state.mode === 'practice' ? `<button type="button" data-retry-mcq="${q.id}" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Làm lại câu này</button>` : ''}
+              </div>
+              <p class="text-slate-700 dark:text-slate-300"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</p>
+            </div>`;
+        }
+
+        return `
+          <article id="mcq-${q.id}" class="q-card rounded-2xl bg-white dark:bg-slate-900 border shadow-xs transition-all ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Câu ${q.id}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${levelBadgeClass(q.level)}">${escapeHtml(q.level)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">${escapeHtml(q.lesson)}</span>
+              </div>
+              <button type="button" data-bm-mcq="${q.id}" class="px-2 py-1 rounded-lg text-xs font-semibold transition-colors ${isBookmarked ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-amber-500'}" title="Đánh dấu câu hỏi">
+                ${isBookmarked ? '★ Đã lưu' : '☆ Đánh dấu'}
+              </button>
+            </div>
+            ${passageHtml}
+            <h3 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed mb-3">
+              ${escapeHtml(q.question)} ${noteHtml}
+            </h3>
+            <div class="opt-list flex flex-col">${optionsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    function renderPart2() {
+      const container = document.getElementById('tfContainer');
+      const activeList = getActiveTfList();
+      const showFeedback = state.mode === 'practice' || state.examSubmitted;
+
+      let totalItems = 0, doneItems = 0, correctItems = 0, totalPts = 0;
+      activeList.forEach(q => {
+        totalItems += q.items.length;
+        const ans = state.tfAnswers[q.id] || {};
+        q.items.forEach(it => {
+          if (typeof ans[it.key] === 'boolean') {
+            doneItems++;
+            if (ans[it.key] === it.answer) correctItems++;
+          }
+        });
+        totalPts += calcTfQuestionPoints(q);
+      });
+
+      document.getElementById('p2Done').textContent = `${doneItems}/${totalItems} ý`;
+      document.getElementById('p2Correct').textContent = `${correctItems}/${totalItems} ý`;
+      document.getElementById('p2Points').textContent = `${totalPts.toFixed(2)}/${activeList.length.toFixed(2)} đ`;
+      document.getElementById('p2ScoreWrap').classList.toggle('hidden', !showFeedback);
+      const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+      document.getElementById('p2ProgressBar').style.width = pct + '%';
+
+      container.innerHTML = activeList.map(q => {
+        const ans = state.tfAnswers[q.id] || {};
+        const isBookmarked = state.bookmarks.tf.includes(q.id);
+        const pts = calcTfQuestionPoints(q);
+        const answeredCount = q.items.filter(it => typeof ans[it.key] === 'boolean').length;
+
+        const itemsHtml = q.items.map(it => {
+          const val = ans[it.key]; // true | false | undefined
+          const hasVal = typeof val === 'boolean';
+          const isRight = hasVal && val === it.answer;
+
+          let rowBg = 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/70';
+          if (showFeedback && hasVal) {
+            rowBg = isRight
+              ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'
+              : 'bg-rose-50/60 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800';
+          }
+
+          const trueCls = val === true
+            ? (showFeedback ? (it.answer === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'bg-blue-600 text-white border-blue-600')
+            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-blue-500';
+
+          const falseCls = val === false
+            ? (showFeedback ? (it.answer === false ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'bg-blue-600 text-white border-blue-600')
+            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-blue-500';
+
+          const expHtml = (showFeedback && (hasVal || state.examSubmitted)) ? `
+            <div class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <span class="font-bold ${it.answer ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                Đáp án: ${it.answer ? 'ĐÚNG' : 'SAI'}.
+              </span>
+              ${escapeHtml(it.explanation)}
+            </div>` : '';
+
+          return `
+            <div class="p-3.5 rounded-xl border transition-colors ${rowBg}">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="text-sm sm:text-[15px] leading-snug flex-1">
+                  <span class="font-bold text-indigo-700 dark:text-indigo-400 mr-1">${it.key})</span>
+                  <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold mr-1 ${levelBadgeClass(it.level)}">${escapeHtml(it.level)}</span>
+                  <span>${escapeHtml(it.statement)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-tf-id="${q.id}" data-tf-key="${it.key}" data-tf-val="true" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${trueCls}">Đúng</button>
+                  <button type="button" data-tf-id="${q.id}" data-tf-key="${it.key}" data-tf-val="false" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${falseCls}">Sai</button>
+                </div>
+              </div>
+              ${expHtml}
+            </div>`;
+        }).join('');
+
+        return `
+          <article id="tf-${q.id}" class="q-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Câu ${q.id}</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(q.topic)}</span>
+                ${showFeedback && answeredCount > 0 ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">+${pts.toFixed(2)}đ</span>` : ''}
+              </div>
+              <button type="button" data-bm-tf="${q.id}" class="px-2 py-1 rounded-lg text-xs font-semibold transition-colors ${isBookmarked ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-amber-500'}">
+                ${isBookmarked ? '★ Đã lưu' : '☆ Đánh dấu'}
+              </button>
+            </div>
+            <div class="mb-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              <div class="font-bold text-indigo-700 dark:text-indigo-400 text-xs uppercase tracking-wide mb-1">Thông tin tình huống</div>
+              ${escapeHtml(q.passage)}
+            </div>
+            <div class="space-y-2.5">${itemsHtml}</div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderMap() {
+      const showFeedback = state.mode === 'practice' || state.examSubmitted;
+      const p1Grid = document.getElementById('mapGridP1');
+      const p2Grid = document.getElementById('mapGridP2');
+
+      p1Grid.innerHTML = getActiveMcqList().map(q => {
+        const ans = state.mcqAnswers[q.id];
+        const bm = state.bookmarks.mcq.includes(q.id);
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        if (ans) {
+          if (showFeedback) {
+            cls = ans === q.answer ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+          } else {
+            cls = 'bg-blue-600 text-white';
+          }
+        }
+        if (bm) cls += ' ring-2 ring-amber-400';
+        return `<button type="button" data-jump-p1="${q.id}" class="h-9 rounded-lg text-xs font-bold transition-transform active:scale-95 ${cls}">${q.id}</button>`;
+      }).join('');
+
+      p2Grid.innerHTML = getActiveTfList().map(q => {
+        const ans = state.tfAnswers[q.id] || {};
+        const count = Object.keys(ans).length;
+        const bm = state.bookmarks.tf.includes(q.id);
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (count > 0) {
+          if (showFeedback) {
+            const pts = calcTfQuestionPoints(q);
+            cls = pts === 1 ? 'bg-emerald-500 text-white' : (pts > 0 ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white');
+          } else {
+            cls = count === 4 ? 'bg-blue-600 text-white' : 'bg-blue-200 dark:bg-blue-900 text-blue-900 dark:text-blue-100';
+          }
+        }
+        if (bm) cls += ' ring-2 ring-amber-400';
+        return `<button type="button" data-jump-p2="${q.id}" class="h-9 rounded-lg text-xs font-bold transition-transform active:scale-95 ${cls}">Câu ${q.id} (${count}/4)</button>`;
+      }).join('');
+    }
+
+    function renderAnswerKey() {
+      const p1 = document.getElementById('answerKeyP1');
+      p1.innerHTML = RAW_DATA.mcqs.map(q => `
+        <button type="button" data-jump-p1="${q.id}" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-blue-950/50 border border-slate-200/80 dark:border-slate-700/70 flex items-center justify-between text-xs transition-colors">
+          <span class="font-semibold text-slate-600 dark:text-slate-400">C${q.id}</span>
+          <span class="font-extrabold text-blue-600 dark:text-blue-400">${q.answer}</span>
+        </button>`).join('');
+
+      const p2 = document.getElementById('answerKeyP2');
+      p2.innerHTML = RAW_DATA.tfs.map(q => {
+        const seq = q.items.map(it => it.answer ? 'Đ' : 'S').join(' – ');
+        return `
+          <button type="button" data-jump-p2="${q.id}" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200/80 dark:border-slate-700/70 text-left transition-colors">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-xs text-indigo-700 dark:text-indigo-400">Câu ${q.id}</span>
+              <span class="font-extrabold text-xs text-slate-900 dark:text-white">${seq}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(q.topic)}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function submitExam(autoTimeout = false) {
+      state.examSubmitted = true;
+      stopTimer();
+
+      const mcqs = getActiveMcqList();
+      const tfs = getActiveTfList();
+      let mcqCorrect = 0;
+      mcqs.forEach(q => { if (state.mcqAnswers[q.id] === q.answer) mcqCorrect++; });
+      const mcqPts = mcqCorrect * 0.25;
+      const mcqMax = mcqs.length * 0.25;
+
+      let tfPts = 0, tfItemsCorrect = 0, tfItemsTotal = tfs.length * 4;
+      tfs.forEach(q => {
+        tfPts += calcTfQuestionPoints(q);
+        const ans = state.tfAnswers[q.id] || {};
+        q.items.forEach(it => { if (ans[it.key] === it.answer) tfItemsCorrect++; });
+      });
+      const tfMax = tfs.length * 1.0;
+
+      const totalPts = mcqPts + tfPts;
+      const maxPts = mcqMax + tfMax;
+      const pct = maxPts > 0 ? Math.round((totalPts / maxPts) * 100) : 0;
+      const spent = EXAM_DURATION_SEC - state.timerSeconds;
+
+      document.getElementById('examResultTitle').textContent = `${totalPts.toFixed(2)} / ${maxPts.toFixed(2)} điểm (${pct}%)`;
+      document.getElementById('examResultSub').textContent = autoTimeout
+        ? 'Đã hết thời gian làm bài và hệ thống tự động chấm điểm. Toàn bộ giải thích chi tiết đã được mở khóa.'
+        : `Hoàn thành trong ${formatTime(spent)}. Toàn bộ đáp án và giải thích chi tiết đã được mở khóa bên dưới.`;
+
+      document.getElementById('examResultStats').innerHTML = `
+        <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Phần I (Trắc nghiệm)</div>
+          <div class="text-lg font-extrabold text-blue-700 dark:text-blue-400">${mcqCorrect}/${mcqs.length} câu</div>
+          <div class="text-xs font-semibold text-blue-600 dark:text-blue-300">${mcqPts.toFixed(2)} / ${mcqMax.toFixed(2)} đ</div>
+        </div>
+        <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Phần II (Đúng / Sai)</div>
+          <div class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">${tfItemsCorrect}/${tfItemsTotal} ý</div>
+          <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-300">${tfPts.toFixed(2)} / ${tfMax.toFixed(2)} đ</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Tổng điểm Trắc nghiệm</div>
+          <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400">${totalPts.toFixed(2)} / ${maxPts.toFixed(2)}</div>
+          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-300">Tỉ lệ đạt ${pct}%</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Thời gian làm bài</div>
+          <div class="text-lg font-extrabold text-slate-800 dark:text-white">${formatTime(spent)}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Không giới hạn lượt thi</div>
+        </div>`;
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Đã nộp bài và chấm điểm xong!');
+    }
+
+    function startFreshExam(scope) {
+      if (scope) state.examScope = scope;
+      state.examSubmitted = false;
+      state.timerSeconds = EXAM_DURATION_SEC;
+      if (state.examScope === 'standard343') {
+        generateStandard343Ids();
+      }
+      // Clear only answers of current exam set so user starts clean
+      getActiveMcqList().forEach(q => delete state.mcqAnswers[q.id]);
+      getActiveTfList().forEach(q => delete state.tfAnswers[q.id]);
+      saveState();
+      startTimer();
+      renderAll();
+    }
+
+    function jumpToQuestion(part, id) {
+      state.activeTab = part;
+      // Clear filters if needed so target is visible
+      if (part === 'part1') {
+        state.filters = { lesson: 'all', level: 'all', status: 'all', search: '' };
+        document.getElementById('filterLessonP1').value = 'all';
+        document.getElementById('filterLevelP1').value = 'all';
+        document.getElementById('filterStatusP1').value = 'all';
+        document.getElementById('searchP1').value = '';
+      }
+      document.getElementById('mapOverlay').classList.add('hidden');
+      renderAll();
+      const targetId = part === 'part1' ? 'mcq-' + id : 'tf-' + id;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-blue-500');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-blue-500'), 1400);
+      }
+    }
+
+    function renderAll() {
+      applyUI();
+      renderPart1();
+      renderPart2();
+      renderMap();
+    }
+
+    // Event Wiring
+    function bindEvents() {
+      // Mode toggle
+      document.getElementById('btnModePractice').addEventListener('click', () => {
+        if (state.mode === 'practice') return;
+        state.mode = 'practice';
+        stopTimer();
+        renderAll();
+        showToast('Đã chuyển sang chế độ Ôn tập (hiện đáp án & giải thích ngay)');
+      });
+
+      document.getElementById('btnModeExam').addEventListener('click', () => {
+        if (state.mode === 'exam') return;
+        state.mode = 'exam';
+        if (state.activeTab !== 'part1' && state.activeTab !== 'part2') state.activeTab = 'part1';
+        startFreshExam(state.examScope);
+        showToast('Bắt đầu chế độ Thi thử (45 phút)');
+      });
+
+      // Exam controls
+      document.getElementById('btnScopeStandard').addEventListener('click', () => {
+        startFreshExam('standard343');
+        showToast('Đã tạo đề chuẩn 3–4–3 (12 câu TN + 4 câu Đ/S)');
+      });
+      document.getElementById('btnScopeAll').addEventListener('click', () => {
+        startFreshExam('all');
+        showToast('Đã chuyển sang Thi thử toàn bộ ngân hàng (48 TN + 8 Đ/S)');
+      });
+      document.getElementById('btnNewExam').addEventListener('click', () => {
+        openModal('Tạo đề thi thử mới?', 'Các đáp án đã chọn trong lượt thi hiện tại sẽ được làm mới và đồng hồ đặt lại 45:00.', () => {
+          startFreshExam(state.examScope);
+          showToast('Đã tạo đề thi thử mới!');
+        }, 'Tạo đề mới');
+      });
+      document.getElementById('btnTimerToggle').addEventListener('click', () => {
+        if (state.examSubmitted) return;
+        if (state.timerRunning) {
+          state.timerRunning = false;
+          updateTimerUI();
+        } else {
+          startTimer();
+        }
+      });
+      document.getElementById('btnSubmitExam').addEventListener('click', () => {
+        if (state.examSubmitted) return;
+        const mcqs = getActiveMcqList();
+        const tfs = getActiveTfList();
+        const remMcq = mcqs.filter(q => !state.mcqAnswers[q.id]).length;
+        let remTf = 0;
+        tfs.forEach(q => {
+          const a = state.tfAnswers[q.id] || {};
+          q.items.forEach(it => { if (typeof a[it.key] !== 'boolean') remTf++; });
+        });
+        const msg = (remMcq > 0 || remTf > 0)
+          ? `Bạn còn ${remMcq} câu Phần I và ${remTf} ý Phần II chưa chọn. Bạn vẫn muốn nộp bài ngay?`
+          : 'Bạn đã hoàn thành tất cả câu hỏi. Xác nhận nộp bài để xem điểm và giải thích chi tiết?';
+        openModal('Xác nhận nộp bài thi thử', msg, () => submitExam(false), 'Nộp bài ngay');
+      });
+      document.getElementById('btnRetakeExam').addEventListener('click', () => {
+        startFreshExam(state.examScope);
+        showToast('Bắt đầu lượt thi mới!');
+      });
+      document.getElementById('btnReviewWrongExam').addEventListener('click', () => {
+        state.activeTab = 'part1';
+        state.filters.status = 'wrong';
+        document.getElementById('filterStatusP1').value = 'wrong';
+        renderAll();
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          applyUI();
+        });
+      });
+
+      // Theme, Spacing, Font
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.ui.theme = state.ui.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyUI();
+      });
+      document.querySelectorAll('[data-spacing-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ui.spacing = btn.getAttribute('data-spacing-btn');
+          saveState();
+          applyUI();
+        });
+      });
+      document.querySelectorAll('[data-font-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ui.fontSize = btn.getAttribute('data-font-btn');
+          saveState();
+          applyUI();
+        });
+      });
+
+      // Map drawer
+      document.getElementById('btnOpenMap').addEventListener('click', () => {
+        renderMap();
+        document.getElementById('mapOverlay').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseMap').addEventListener('click', () => {
+        document.getElementById('mapOverlay').classList.add('hidden');
+      });
+      document.getElementById('mapOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'mapOverlay') document.getElementById('mapOverlay').classList.add('hidden');
+      });
+
+      // Modal
+      document.getElementById('modalCancel').addEventListener('click', closeModal);
+      document.getElementById('modalConfirm').addEventListener('click', () => {
+        const cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+      document.getElementById('modalOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'modalOverlay') closeModal();
+      });
+
+      // Shuffle buttons
+      document.getElementById('btnShuffleQ').addEventListener('click', () => {
+        state.shuffleQuestions = !state.shuffleQuestions;
+        state.mcqOrder = state.shuffleQuestions
+          ? shuffleArray(RAW_DATA.mcqs.map(q => q.id))
+          : RAW_DATA.mcqs.map(q => q.id);
+        renderAll();
+        showToast(state.shuffleQuestions ? 'Đã trộn thứ tự câu hỏi' : 'Đã khôi phục thứ tự câu gốc');
+      });
+      document.getElementById('btnShuffleOpt').addEventListener('click', () => {
+        state.shuffleOptions = !state.shuffleOptions;
+        initOptionOrders(state.shuffleOptions);
+        renderAll();
+        showToast(state.shuffleOptions ? 'Đã trộn thứ tự đáp án A/B/C/D' : 'Đã khôi phục đáp án gốc');
+      });
+
+      // Filters Part 1
+      document.getElementById('filterLessonP1').addEventListener('change', (e) => {
+        state.filters.lesson = e.target.value;
+        renderPart1();
+      });
+      document.getElementById('filterLevelP1').addEventListener('change', (e) => {
+        state.filters.level = e.target.value;
+        renderPart1();
+      });
+      document.getElementById('filterStatusP1').addEventListener('change', (e) => {
+        state.filters.status = e.target.value;
+        renderPart1();
+      });
+      document.getElementById('searchP1').addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        renderPart1();
+      });
+      document.getElementById('btnFilterWrongP1').addEventListener('click', () => {
+        state.filters.status = state.filters.status === 'wrong' ? 'all' : 'wrong';
+        document.getElementById('filterStatusP1').value = state.filters.status;
+        renderPart1();
+      });
+
+      // Reset buttons
+      document.getElementById('btnResetP1').addEventListener('click', () => {
+        openModal('Làm lại Phần I?', 'Xóa toàn bộ các lựa chọn đã làm ở Phần I (Trắc nghiệm 4 lựa chọn)?', () => {
+          state.mcqAnswers = {};
+          saveState();
+          renderAll();
+          showToast('Đã làm mới Phần I');
+        }, 'Làm lại');
+      });
+      document.getElementById('btnResetP2').addEventListener('click', () => {
+        openModal('Làm lại Phần II?', 'Xóa toàn bộ các lựa chọn Đúng/Sai đã làm ở Phần II?', () => {
+          state.tfAnswers = {};
+          saveState();
+          renderAll();
+          showToast('Đã làm mới Phần II');
+        }, 'Làm lại');
+      });
+
+      // Delegated clicks for MCQ
+      document.getElementById('mcqContainer').addEventListener('click', (e) => {
+        const optBtn = e.target.closest('[data-mcq-id]');
+        if (optBtn) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const qid = Number(optBtn.getAttribute('data-mcq-id'));
+          const origKey = optBtn.getAttribute('data-orig-key');
+          state.mcqAnswers[qid] = origKey;
+          saveState();
+          renderPart1();
+          renderMap();
+          return;
+        }
+        const retryBtn = e.target.closest('[data-retry-mcq]');
+        if (retryBtn) {
+          const qid = Number(retryBtn.getAttribute('data-retry-mcq'));
+          delete state.mcqAnswers[qid];
+          saveState();
+          renderPart1();
+          renderMap();
+          return;
+        }
+        const bmBtn = e.target.closest('[data-bm-mcq]');
+        if (bmBtn) {
+          const qid = Number(bmBtn.getAttribute('data-bm-mcq'));
+          const idx = state.bookmarks.mcq.indexOf(qid);
+          if (idx >= 0) state.bookmarks.mcq.splice(idx, 1);
+          else state.bookmarks.mcq.push(qid);
+          saveState();
+          renderPart1();
+          renderMap();
+        }
+      });
+
+      // Delegated clicks for TF
+      document.getElementById('tfContainer').addEventListener('click', (e) => {
+        const tfBtn = e.target.closest('[data-tf-id]');
+        if (tfBtn) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const qid = Number(tfBtn.getAttribute('data-tf-id'));
+          const key = tfBtn.getAttribute('data-tf-key');
+          const val = tfBtn.getAttribute('data-tf-val') === 'true';
+          if (!state.tfAnswers[qid]) state.tfAnswers[qid] = {};
+          state.tfAnswers[qid][key] = val;
+          saveState();
+          renderPart2();
+          renderMap();
+          return;
+        }
+        const bmBtn = e.target.closest('[data-bm-tf]');
+        if (bmBtn) {
+          const qid = Number(bmBtn.getAttribute('data-bm-tf'));
+          const idx = state.bookmarks.tf.indexOf(qid);
+          if (idx >= 0) state.bookmarks.tf.splice(idx, 1);
+          else state.bookmarks.tf.push(qid);
+          saveState();
+          renderPart2();
+          renderMap();
+        }
+      });
+
+      // Delegated jump clicks (Map + Answer Key)
+      document.body.addEventListener('click', (e) => {
+        const j1 = e.target.closest('[data-jump-p1]');
+        if (j1) {
+          jumpToQuestion('part1', Number(j1.getAttribute('data-jump-p1')));
+          return;
+        }
+        const j2 = e.target.closest('[data-jump-p2]');
+        if (j2) {
+          jumpToQuestion('part2', Number(j2.getAttribute('data-jump-p2')));
+        }
+      });
+
+      // Part 3: Memorize mode & Essay reveals & drafts
+      document.getElementById('btnToggleMemorize').addEventListener('click', () => {
+        state.memorizeBlur = !state.memorizeBlur;
+        const kws = document.querySelectorAll('#essayTheoryContent .kw');
+        kws.forEach(el => {
+          el.classList.toggle('blur-kw', state.memorizeBlur);
+          el.classList.remove('revealed');
+        });
+        document.getElementById('btnToggleMemorize').textContent = state.memorizeBlur
+          ? '👁️ Đang ẩn từ khóa (nhấn từ khóa để xem)'
+          : '👁️ Chế độ học thuộc: Ẩn từ khóa';
+      });
+      document.getElementById('essayTheoryContent').addEventListener('click', (e) => {
+        const kw = e.target.closest('.blur-kw');
+        if (kw) kw.classList.toggle('revealed');
+      });
+
+      document.querySelectorAll('[data-toggle-essay]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-toggle-essay');
+          state.essayReveal[key] = !state.essayReveal[key];
+          const box = document.getElementById('essayAns-' + key);
+          box.classList.toggle('hidden', !state.essayReveal[key]);
+          btn.textContent = state.essayReveal[key]
+            ? 'Ẩn hướng dẫn trả lời mẫu'
+            : 'Xem hướng dẫn trả lời mẫu (ăn trọn 3,0đ)';
+        });
+      });
+
+      const d1 = document.getElementById('essayDraft1');
+      const d2 = document.getElementById('essayDraft2');
+      d1.value = state.essayDrafts.case1 || '';
+      d2.value = state.essayDrafts.case2 || '';
+      d1.addEventListener('input', () => { state.essayDrafts.case1 = d1.value; saveState(); });
+      d2.addEventListener('input', () => { state.essayDrafts.case2 = d2.value; saveState(); });
+    }
+
+    // Boot
+    loadState();
+    initOptionOrders(false);
+    generateStandard343Ids();
+    renderAnswerKey();
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
